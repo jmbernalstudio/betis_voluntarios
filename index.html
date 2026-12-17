@@ -72,7 +72,7 @@ select{min-height:48px;width:100%;border:2px solid #6c7a70;background:#fff;paddi
 .to .fl{position:absolute;width:16px;height:16px;background:#16244a;transform:rotate(45deg);bottom:-8px}
 .re b{flex:none}.re .h .ci.k{background:var(--v);color:#fff}.tr li>div{flex:1}.ci{position:relative}.ln{display:flex;justify-content:space-between;gap:8px}.es{flex:none;background:var(--oro);color:#1d241f;font-weight:600;padding:0 8px}.h .es{background:var(--v);color:#fff}.mk{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;background:var(--oro);color:#1d241f}.h .mk{background:var(--v);color:#fff}.ci .mk svg{width:16px;height:16px;stroke-width:3}
 .btn[aria-pressed=true]{background:var(--v);color:#fff}.ven h3{color:var(--v2);margin-bottom:8px}
-dialog{border:0;padding:24px;width:min(400px,calc(100vw - 32px));color:var(--tx);background:#fff}dialog::backdrop{background:#00270fb3}dialog h3{color:var(--v2);font-size:32px;line-height:32px;text-wrap:balance}dialog p{margin:16px 0 24px}dialog .bt{display:grid;gap:8px}
+dialog{border:0;padding:24px;width:min(400px,calc(100vw - 32px));color:var(--tx);background:#fff}dialog::backdrop{background:#00270fb3}.cx{position:absolute;top:12px;right:12px;width:48px;height:48px;border:0;background:none;padding:4px}.cx span{width:40px;height:40px;border-radius:50%;background:#e4e9e6;color:var(--tx);display:grid;place-items:center}.cx:hover span{background:var(--bd)}dialog h3{padding-right:40px;color:var(--v2);font-size:32px;line-height:32px;text-wrap:balance}dialog p{margin:16px 0 24px}dialog .bt{display:grid;gap:8px}
 .btn:disabled{border-color:var(--bd);color:var(--tx2);cursor:default}.ven p{margin-top:8px;color:var(--tx2)}
 .qa{border:0;background:none;width:48px;height:48px;margin-right:-16px;display:grid;place-items:center;color:var(--tx2);flex:none}.mn .num{position:absolute;top:4px;left:calc(50% + 12px);min-width:24px;height:24px;border-radius:24px;background:var(--oro);color:#1d241f;font:600 16px/24px "Fira Sans Condensed",sans-serif;text-align:center}
 </style></head><body>
@@ -84,7 +84,7 @@ dialog{border:0;padding:24px;width:min(400px,calc(100vw - 32px));color:var(--tx)
 <div class="bus" id="bus" hidden><label for="q"><span id="lupa" aria-hidden="true" style="display:flex"></span><input id="q" type="search" autocomplete="off" placeholder="Buscar por apellido o código" aria-label="Buscar por apellido o código"></label></div>
 <div class="wr" id="wr" hidden><div class="cu" id="cu"></div></div><nav class="mn" id="tabs" aria-label="Secciones" hidden></nav>
 <div class="to" id="to" role="status" hidden></div>
-<dialog id="dlg" aria-labelledby="dt"><h3 id="dt">¿Seguro que quieres cambiar tu respuesta?</h3><p id="dp"></p><div class="bt"><button class="btn f" id="dsi"></button><button class="btn" id="dno">Dejarla como está</button></div></dialog></section></main>
+<dialog id="dlg" aria-labelledby="dt"><button class="cx" id="dx" aria-label="Cerrar y dejar la respuesta como está"><span></span></button><h3 id="dt">¿Seguro que quieres cambiar tu respuesta?</h3><p id="dp"></p><div class="bt"><button class="btn f" id="dsi"></button><button class="btn" id="dno">Dejarla como está</button></div></dialog></section></main>
 <script>/* qrcode-generator 1.4.4, Kazuhiko Arase, MIT */
 
 var qrcode = function() {
@@ -2217,7 +2217,7 @@ $('cod').addEventListener('input',()=>error());
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;let up=0,w=0,av=0;const p0=()=>D.ps[AC[U.ac].i];
  if(b.id=='salir'){cierra();U.ac='';pinta();return}
  if(b.id=='cie')return cierra();
- if(b.id=='dno')return $('dlg').close();if(d.si){$('dlg').close();return marca(d.si)}if(d.cf)return responde(d.cf);
+ if(b.id=='dno'||b.id=='dx')return $('dlg').close();if(d.si){$('dlg').close();return marca(d.si)}if(d.cf)return responde(d.cf);
  if(b.id=='und'){const f=und;env=null;cierra();lee();f?.();guarda();pinta();return}
  const va=(k,v)=>{const l=TB[k=='tc'?'c':'v'],n=Math.sign(l.indexOf(v)-l.indexOf(U[k]));if(!n)return;cierra();pasa(n,()=>{U[k]=v;U.q='';pinta(1)})};
  if(d.tv)return va('tv',d.tv);if(d.tc)return va('tc',d.tc);
@@ -2237,7 +2237,9 @@ $('cu').addEventListener('wheel',()=>CF.av=='globo'&&cierra(),{passive:true});$(
 $('q').addEventListener('input',e=>{U.q=e.target.value;pinta(1)});
 addEventListener('pagehide',()=>cierra());
 addEventListener('storage',e=>{if(e.key==K){lee();pinta()}});
-error();$('salir').innerHTML=i('salir')+'Salir';$('lupa').innerHTML=i('lupa');
+error();$('salir').innerHTML=i('salir')+'Salir';$('lupa').innerHTML=i('lupa');$('dx').firstChild.innerHTML=i('x');
+// Pulsar fuera de la ventana la cierra sin cambiar nada
+$('dlg').addEventListener('click',e=>{const q=$('dlg').getBoundingClientRect();if(e.target==$('dlg')&&(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom))$('dlg').close()});
 const ini=d=>{try{Object.assign(U,JSON.parse(sessionStorage.getItem(K)))}catch(e){}if(d?.U){U=d.U;D=d.D}lee();pinta()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({U,D}));h?.ready?h.ready(ini):ini(h?.data);
 }
