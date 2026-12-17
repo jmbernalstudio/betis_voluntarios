@@ -84,7 +84,7 @@ dialog{border:0;padding:24px;width:min(400px,calc(100vw - 32px));color:var(--tx)
 <div class="bus" id="bus" hidden><label for="q"><span id="lupa" aria-hidden="true" style="display:flex"></span><input id="q" type="search" autocomplete="off" placeholder="Buscar por apellido o código" aria-label="Buscar por apellido o código"></label></div>
 <div class="wr" id="wr" hidden><div class="cu" id="cu"></div></div><nav class="mn" id="tabs" aria-label="Secciones" hidden></nav>
 <div class="to" id="to" role="status" hidden></div>
-<dialog id="dlg" aria-labelledby="dt"><button class="cx" id="dx" aria-label="Cerrar y dejar la respuesta como está"><span></span></button><h3 id="dt"></h3><p id="dp"></p><p>Después no podrás volver a cambiarlo.</p><div class="bt"><button class="btn f" id="dsi"></button><button class="btn" id="dno"></button></div></dialog></section></main>
+<dialog id="dlg" aria-labelledby="dt"><button class="cx" id="dx" aria-label="Cerrar y dejar la respuesta como está"><span></span></button><h3 id="dt">Tu coordinador buscará a otra persona</h3><p>Si nos confirmas que no puedes venir, avisaremos a la persona encargada de tu puesto.</p><p>Después no podrás volver a cambiarlo.</p><div class="bt"><button class="btn f" id="dsi">Confirmar que no voy</button><button class="btn" id="dno">Mantener mi puesto</button></div></dialog></section></main>
 <script>/* qrcode-generator 1.4.4, Kazuhiko Arase, MIT */
 
 var qrcode = function() {
@@ -2137,11 +2137,11 @@ fami:{n:'Zona familiar',i:'fam',need:6,h:'18:00',pt:'Puerta 6',pd:'entrada',co:'
 const A='Romero Aguilar Benítez Cabrera Delgado Escobar Fuentes Gallardo Herrera Ibáñez Jurado Lozano Márquez Navarro Ortega Peña Quintero Rivas Salas Trujillo Vargas Zamora Campos Durán Espejo'.split(' '),
 N='Lucía Mario Carmen Hugo Elena Javier Noelia Raúl Irene Sergio Paula Adrián Marina Óscar Laura Iván Clara Rubén Sara Diego'.split(' ');
 // Accesos del prototipo
-const AC={V001:{r:'v',i:0},C001:{r:'c',n:'Pablo Ríos'}},AYUDA='Lo tienes en el correo de tu convocatoria.',K='voluntarios-10';
+const AC={V001:{r:'v',i:0},C001:{r:'c',n:'Pablo Ríos'}},AYUDA='Lo tienes en el correo de tu convocatoria.',K='voluntarios-11';
 const ini0={acre:8,pelu:6,tifo:22,acce:12,mate:4};
 const nuevo=()=>{const pool=[];for(const k in ini0)for(let j=0;j<ini0[k];j++)pool.push(k);
  return{av:[],need:Object.fromEntries(Object.keys(P).map(k=>[k,P[k].need])),m:[{n:'Bolsas para los peluches',d:'Almacén de la puerta 12, antes de las 18:00',r:'',ok:0},{n:'Cartulinas del tifo',d:'Grada baja, antes de las 16:30',r:'Andrés Cano',ok:1},{n:'Bocadillos y refrescos',d:'Local del túnel, antes de las 17:15',r:'Pablo Ríos',ok:0},{n:'Camisetas y lanyards',d:'Local del túnel, antes de las 17:15',r:'Pablo Ríos',ok:0},{n:'Acreditaciones ordenadas por puesto',d:'Mesa de la puerta 2, antes de las 17:15',r:'Rocío Mena',ok:0}],
- ps:Array.from({length:100},(_,n)=>{const i=n?(n*37)%100:0,po=pool[i]||'';return{id:n,c:'V'+String(n+1).padStart(3,'0'),a:n?A[n%25]+' '+A[(n*7+4+Math.floor(n/25))%25]:'Mercado',n:n?N[(n+Math.floor(n/20)*3)%20]:'Paola',po,conf:!n||!po?'':i%17==5?'no':i%9==6?'':'si',t:['boc','ref','cam','lan'].filter(e=>!n||(e=='boc'?n%9!=8:e=='ref'?n%7!=6:e=='cam'?n%5==0:n%4==0)),g:{}}})}};
+ ps:Array.from({length:100},(_,n)=>{const i=n?(n*37)%100:0,po=pool[i]||'';return{id:n,c:'V'+String(n+1).padStart(3,'0'),a:n?A[n%25]+' '+A[(n*7+4+Math.floor(n/25))%25]:'Mercado',n:n?N[(n+Math.floor(n/20)*3)%20]:'Paola',po,conf:!po?'':n&&i%17==5?'no':'si',t:['boc','ref','cam','lan'].filter(e=>!n||(e=='boc'?n%9!=8:e=='ref'?n%7!=6:e=='cam'?n%5==0:n%4==0)),g:{}}})}};
 // D: datos compartidos por todas las pantallas. U: lo que ve esta pantalla
 let D=nuevo(),U={ac:'',tv:'puesto',tc:'pue',pu:'',q:'',fe:'todos',fp:'dis'};
 const lee=()=>{try{const g=JSON.parse(localStorage.getItem(K));if(g?.ps)D=g}catch(e){}},guarda=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
@@ -2163,25 +2163,22 @@ function vol(p){const k=P[p.po];
  <div class="caja"><h3>¿Qué llevar?</h3><ul class="tr">${[['zap','Ropa cómoda','Pantalón oscuro y calzado cerrado.'],['cam','Camiseta de voluntario','Si no tienes, te la damos en el local del túnel.'],['dni','DNI y tu pase','Haz una captura, por si no hay cobertura.']].map(x=>`<li><span class="ci p">${i(x[0])}</span><div><b>${x[1]}</b><p>${x[2]}</p></div></li>`).join('')}</ul></div>
  <div class="caja"><h3>¿Tienes alguna duda?</h3><ul class="tr"><li>${AVC}<div><b>${k.co}</b><p>Coordina tu puesto. Pregúntale allí.</p></div></li></ul></div>`}
  return part()+`<section class="pt"><div class="ca"><div><p>Tu puesto</p><h2>${k.n}</h2></div><span class="ci">${i(k.i)}</span></div><dl class="dl"><div>${i('reloj')}<dt>Llegada</dt><dd>${k.h} h</dd></div><div>${i('pin')}<dt>Dónde</dt><dd>${k.pt} <span>(${k.pd})</span></dd></div><div>${i('user')}<dt>Coordinador</dt><dd>${k.co}</dd></div></dl></section>
- <section class="ven"><h3>¿Puedes venir?</h3><div class="dos">${[['si','Voy'],['no','No puedo ir']].map(([v,t])=>`<button class="btn" id="cf${v}" data-cf="${v}" aria-pressed="${p.conf==v}" ${p.cam&&p.conf!=v?'disabled':''}>${p.conf==v?i('ok'):''}${t}</button>`).join('')}</div>${p.cam?`<p>Ya has cambiado tu respuesta. Si necesitas otro cambio, habla con ${k.co}.</p>`:''}</section>`}
-const pue=()=>part()+(D.av.length?`<div class="caja re"><h3>Avisos</h3><ul class="tr">${D.av.map(x=>{const p=D.ps[x.id];return`<li class="${x.v=='si'?'h':''}"><span class="ci p k">${i(x.v=='si'?'ok':'aviso')}</span><div><b>${p.n} ${p.a.split(' ')[0]} ${x.v=='si'?'viene':'no puede ir'}</b><p>${P[x.po].n}, ${x.h} h</p></div><button class="qa" id="qa${x.id}" data-qa="${x.id}" aria-label="Quitar aviso">${i('x')}</button></li>`}).join('')}</ul></div>`:'')+`<p>Quedan <b>${D.ps.filter(p=>!p.po).length} voluntarios</b> sin puesto.</p><div class="lis">`+Object.keys(P).map(k=>`<button class="pu" id="pu-${k}" data-pu="${k}"><span class="ci p">${i(P[k].i)}</span><span><span class="t24">${P[k].n}</span>${bar(k)}<span class="bl"><span>${lleva(k)} de ${D.need[k]}</span><span>${est(k)}</span></span></span>${i('der')}</button>`).join('')+'</div>';
+ <section class="ven"><h3>¿Puedes venir?</h3><div class="dos">${[['si','Voy'],['no','No puedo ir']].map(([v,t])=>`<button class="btn" id="cf${v}" data-cf="${v}" aria-pressed="${p.conf==v}" ${p.conf=='no'&&v=='si'?'disabled':''}>${p.conf==v?i('ok'):''}${t}</button>`).join('')}</div>${p.conf=='no'?`<p>Si al final puedes venir, habla con ${k.co}.</p>`:''}</section>`}
+const pue=()=>part()+(D.av.length?`<div class="caja re"><h3>Avisos</h3><ul class="tr">${D.av.map(x=>{const p=D.ps[x.id];return`<li><span class="ci p">${i('aviso')}</span><div><b>${p.n} ${p.a.split(' ')[0]} no puede ir</b><p>${P[x.po].n}, ${x.h} h</p></div><button class="qa" id="qa${x.id}" data-qa="${x.id}" aria-label="Quitar aviso">${i('x')}</button></li>`}).join('')}</ul></div>`:'')+`<p>Quedan <b>${D.ps.filter(p=>!p.po).length} voluntarios</b> sin puesto.</p><div class="lis">`+Object.keys(P).map(k=>`<button class="pu" id="pu-${k}" data-pu="${k}"><span class="ci p">${i(P[k].i)}</span><span><span class="t24">${P[k].n}</span>${bar(k)}<span class="bl"><span>${lleva(k)} de ${D.need[k]}</span><span>${est(k)}</span></span></span>${i('der')}</button>`).join('')+'</div>';
 const cabDet=k=>`<div class="cab"><button id="atras" aria-label="Volver a los puestos">${i('izq')}</button><h2>${P[k].n}</h2></div><div class="nec"><span>¿Cuántos necesitas?</span><div><button id="menos" data-ne="-1" aria-label="Uno menos">${i('menos')}</button><output class="t32">${D.need[k]}</output><button id="mas" data-ne="1" aria-label="Uno más">${i('mas')}</button></div></div><div class="lleva" role="status"><b>Llevas ${lleva(k)} de ${D.need[k]}</b><span>${est(k)}</span></div>${bar(k)}`;
 function eli(k){const el=D.ps.filter(p=>p.po==k),di=D.ps.filter(p=>!p.po||p.po==k),l=(U.fp=='ele'?el:di).filter(bus).sort(az);
- return chips('fp',[['dis','Disponibles'],['ele','Elegidos ('+el.length+')']])+'<div>'+(l.map(p=>`<button class="vo" id="vo${p.id}" data-vo="${p.id}" aria-pressed="${p.po==k}"><i>${i('ok')}</i><span><b>${p.a}, ${p.n}</b><small class="${p.po&&p.conf=='no'?'mal':''}">${p.c}${p.po?', '+(p.conf=='si'?'ha confirmado':p.conf=='no'?'no puede ir':'sin responder'):''}</small></span></button>`).join('')||(U.q?nadie:'<div class="caja">Todavía no has elegido a nadie. Entra en Disponibles y marca a quien quieras.</div>'))+'</div>'}
+ return chips('fp',[['dis','Disponibles'],['ele','Elegidos ('+el.length+')']])+'<div>'+(l.map(p=>`<button class="vo" id="vo${p.id}" data-vo="${p.id}" aria-pressed="${p.po==k}"><i>${i('ok')}</i><span><b>${p.a}, ${p.n}</b><small class="${p.po&&p.conf=='no'?'mal':''}">${p.c}${p.po?', '+(p.conf=='no'?'no puede ir':'viene'):''}</small></span></button>`).join('')||(U.q?nadie:'<div class="caja">Todavía no has elegido a nadie. Entra en Disponibles y marca a quien quieras.</div>'))+'</div>'}
 function ent(){const v=D.ps.filter(p=>p.po&&p.conf!='no'),q=e=>v.filter(p=>p.t.includes(e)&&!p.g[e]).length,l=v.filter(p=>bus(p)&&(U.fe=='todos'||(U.fe=='lle'?!p.g.lle:p.t.some(e=>!p.g[e])))).sort(az);
  return chips('fe',[['todos','Todos'],['lle','Sin llegar'],['rec','Por recoger']])+`<p>Han llegado <b>${v.filter(p=>p.g.lle).length}</b> de ${v.length}. Quedan <b>${q('boc')}</b> bocadillos, <b>${q('ref')}</b> refrescos, <b>${q('cam')}</b> camisetas y <b>${q('lan')}</b> lanyards.</p><div class="lis">`+(l.map(p=>`<div class="per"><div class="n"><div><b>${p.a}, ${p.n}</b><small>${p.c}, ${P[p.po].n}</small></div><button class="lle" id="l${p.id}" data-g="${p.id}-lle" aria-pressed="${!!p.g.lle}">${p.g.lle?'Ha llegado':'Llegada'}</button></div><div class="ent">${Object.keys(E).map(e=>p.t.includes(e)?`<button id="${e}${p.id}" data-g="${p.id}-${e}" aria-pressed="${!!p.g[e]}">${E[e][1]}${p.g[e]?'Entregado':E[e][0]}</button>`:`<span>${E[e][0]}<br>no</span>`).join('')}</div></div>`).join('')||nadie)+'</div>'}
 const mat=()=>{const R=[...new Set(Object.values(P).map(p=>p.co))];return'<div class="lis">'+D.m.map((m,i)=>`<div class="ma ${m.r?'':'al'}"><h3>${m.n}</h3><p>${m.d}${m.r?'':'<br><span class="mal">Nadie se encarga todavía</span>'}</p><div class="dos"><select id="r${i}" data-r="${i}" aria-label="Responsable de ${m.n}"><option value="">Sin asignar</option>${R.map(r=>`<option${m.r==r?' selected':''}>${r}</option>`).join('')}</select><button class="lle" id="ok${i}" data-ok="${i}" aria-pressed="${!!m.ok}">${m.ok?'En su sitio':'Marcar listo'}</button></div></div>`).join('')+'</div>'};
 // Transición entre pantallas (deslizar, capas, fundido, cascada, cortina) y aviso (arriba, abajo, globo)
 const CF={tr:'cortina',av:'globo'},quieto=matchMedia('(prefers-reduced-motion: reduce)');
 const TB={c:['pue','ent','mat'],v:['puesto','guia','pase']},pos=()=>{const c=AC[U.ac]?.r=='c';return Math.max(0,TB[c?'c':'v'].indexOf(c?U.tc:U.tv))};
-// El aviso al coordinador sale cuando se cierra el globo: si se pulsa Deshacer antes, no le llega nada
-let und=null,env=null,tt;const cierra=()=>{clearTimeout(tt);$('to').hidden=true;const f=env;env=null;f?.()};
-function responde(v){cierra();lee();const p=D.ps[AC[U.ac].i];if(p.conf==v||p.cam)return;if(!p.conf)return marca(v);
- const [t,x,a,b]=v=='no'?['Tu coordinador buscará a otra persona','Si nos confirmas que no puedes venir, avisaremos a la persona encargada de tu puesto.','Confirmar que no voy','Mantener mi puesto']:['Tu coordinador volverá a contar contigo','Si nos confirmas que puedes venir, avisaremos a la persona encargada de tu puesto.','Confirmar que voy','Sigo sin poder ir'];
- $('dt').textContent=t;$('dp').textContent=x;$('dsi').textContent=a;$('dno').textContent=b;$('dsi').dataset.si=v;$('dlg').showModal()}
-function marca(v){lee();const id=AC[U.ac].i,p=D.ps[id],an=p.conf,ca=p.cam;p.conf=v;if(an)p.cam=1;guarda();pinta();
- avisa((v=='si'?'<b>¡Contamos contigo!</b>':'<b>Vale, no puedes venir.</b>')+'<br>Hemos avisado a tu coordinador.','ok',()=>{const q=D.ps[id];q.conf=an;q.cam=ca},'#cf'+v);
- env=()=>{lee();const d=new Date();D.av=[{id,v,po:D.ps[id].po,h:d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')},...D.av.filter(x=>x.id!=id)];guarda();pinta()}}
+// Quien está seleccionado viene por defecto. Solo puede avisar de que no va, y no se deshace desde aquí
+let und=null,tt;const cierra=()=>{clearTimeout(tt);$('to').hidden=true};
+function responde(v){cierra();lee();if(v=='no'&&D.ps[AC[U.ac].i].conf!='no')$('dlg').showModal()}
+function noVa(){lee();const id=AC[U.ac].i,p=D.ps[id],d=new Date();p.conf='no';D.av=[{id,po:p.po,h:d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')},...D.av.filter(x=>x.id!=id)];guarda();pinta();
+ avisa('<b>Vale, no puedes venir.</b><br>Hemos avisado a tu coordinador.','ok',null,'#cfno')}
 function avisa(t,ico,deshacer,ancla){und=deshacer;const e=$('to');clearTimeout(tt);e.hidden=false;e.style.cssText='';e.innerHTML=`<p>${t}</p>${deshacer?'<button id="und">Deshacer</button>':''}<button id="cie" aria-label="Cerrar aviso">${i('x')}</button>`;
  const m=e.parentNode.getBoundingClientRect(),w=$('wr').getBoundingClientRect();let dy=-16;
  if(CF.av=='arriba')e.style.top=w.top-m.top+16+'px';else if(CF.av=='abajo'){e.style.bottom=m.bottom-w.bottom+16+'px';dy=16}
@@ -2212,14 +2209,14 @@ function pinta(arriba){const f=document.activeElement?.id,y=$('cu').scrollTop,a=
  try{sessionStorage.setItem(K,JSON.stringify(U))}catch(e){}}
 const error=t=>{$('er').textContent=t||AYUDA;$('er').className=t?'mal':'';t?$('cod').setAttribute('aria-invalid','true'):$('cod').removeAttribute('aria-invalid')};
 $('fo').addEventListener('submit',e=>{e.preventDefault();const c=$('cod').value.trim().toUpperCase();
- if(!AC[c]){error(c?'Ese código no es correcto. Revísalo en el correo de tu convocatoria.':'Escribe tu código para entrar.');$('cod').focus();return}
+ if(!AC[c]){error(!c?'Escribe tu código para entrar.':/^[VC]\d{3}$/.test(c)?'Este código no está seleccionado para el próximo partido. Si crees que es un error, habla con tu coordinador.':'Ese código no es correcto. Revísalo en el correo de tu convocatoria.');$('cod').focus();return}
  error();$('cod').value='';$('cod').blur();Object.assign(U,{ac:c,tv:'puesto',tc:'pue',pu:'',q:''});pinta(1)});
 $('cod').addEventListener('input',()=>error());
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;let up=0,w=0,av=0;const p0=()=>D.ps[AC[U.ac].i];
  if(b.id=='salir'){cierra();U.ac='';pinta();return}
  if(b.id=='cie')return cierra();
- if(b.id=='dno'||b.id=='dx')return $('dlg').close();if(d.si){$('dlg').close();return marca(d.si)}if(d.cf)return responde(d.cf);
- if(b.id=='und'){const f=und;env=null;cierra();lee();f?.();guarda();pinta();return}
+ if(b.id=='dno'||b.id=='dx')return $('dlg').close();if(b.id=='dsi'){$('dlg').close();return noVa()}if(d.cf)return responde(d.cf);
+ if(b.id=='und'){const f=und;cierra();lee();f?.();guarda();pinta();return}
  const va=(k,v)=>{const l=TB[k=='tc'?'c':'v'],n=Math.sign(l.indexOf(v)-l.indexOf(U[k]));if(!n)return;cierra();pasa(n,()=>{U[k]=v;U.q='';pinta(1)})};
  if(d.tv)return va('tv',d.tv);if(d.tc)return va('tc',d.tc);
  if(d.pu)return pasa(1,()=>{U.pu=d.pu;U.q='';U.fp='dis';pinta(1)});if(b.id=='atras')return pasa(-1,()=>{U.pu='';U.q='';pinta(1)});
@@ -2228,7 +2225,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  if(d.he){const p=D.ps[AC[U.ac].i];p.h=Math.max(0,(p.h||0)+ +d.he);const k=P[p.po],h=p.h;if(+d.he>0)av=()=>avisa(h<k.s.length?`<b>Paso ${h} hecho</b><br>Ahora: ${k.s[h][2].toLowerCase()}`:'<b>¡Todo hecho!</b><br>Gracias por tu ayuda.','ok',()=>p0().h=h-1,h<k.s.length?'.ruta .a .ps':'.ruta li:last-child .ps');else cierra()}
  else if(d.qa)D.av=D.av.filter(x=>x.id!=d.qa);
  else if(d.ne)D.need[U.pu]=Math.max(1,D.need[U.pu]+ +d.ne);
- else if(d.vo){const p=D.ps[d.vo];p.po=p.po==U.pu?'':U.pu;p.conf='';p.h=0;p.cam=0;D.av=D.av.filter(x=>x.id!=p.id)}
+ else if(d.vo){const p=D.ps[d.vo];p.po=p.po==U.pu?'':U.pu;p.conf=p.po?'si':'';p.h=0;D.av=D.av.filter(x=>x.id!=p.id)}
  else if(d.ok)D.m[d.ok].ok=D.m[d.ok].ok?0:1;
  else if(d.g){const[i,e]=d.g.split('-');D.ps[i].g[e]=D.ps[i].g[e]?0:1}
  else return}
@@ -2236,7 +2233,6 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
 document.addEventListener('change',ev=>{const r=ev.target.dataset.r;if(r){lee();D.m[r].r=ev.target.value;guarda();pinta()}});
 $('cu').addEventListener('wheel',()=>CF.av=='globo'&&cierra(),{passive:true});$('cu').addEventListener('touchmove',()=>CF.av=='globo'&&cierra(),{passive:true});
 $('q').addEventListener('input',e=>{U.q=e.target.value;pinta(1)});
-addEventListener('pagehide',()=>cierra());
 addEventListener('storage',e=>{if(e.key==K){lee();pinta()}});
 error();$('salir').innerHTML=i('salir')+'Salir';$('lupa').innerHTML=i('lupa');$('dx').firstChild.innerHTML=i('x');
 // Pulsar fuera de la ventana la cierra sin cambiar nada
