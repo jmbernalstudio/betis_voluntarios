@@ -10,98 +10,64 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;600&family=League+Gothic&display=swap">
 <style>
-:root{color-scheme:light;--v:#008835;--v2:#006728;--v3:#004d1e;--claro:#d3e7da;--gris:#f2f4f8;--oro:#ebc85a;--tx:#2f3a33;--tx2:#586059;--bd:#cfd6d1}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--claro);color:var(--tx);font:17px/1.45 "Fira Sans Condensed","Arial Narrow",sans-serif;overflow-x:clip}
+:root{color-scheme:light;--v:#008835;--v2:#006728;--v3:#004d1e;--claro:#d3e7da;--gris:#f2f4f8;--oro:#ebc85a;--tx:#2f3a33;--tx2:#586059;--bd:#cfd6d1;--mal:#9a3412}
+*{box-sizing:border-box;min-width:0}html{height:100%}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:var(--claro);color:var(--tx);font:17px/1.45 "Fira Sans Condensed","Arial Narrow",sans-serif}
 h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
 h1,h2,h3,.lg{font-family:"League Gothic",Impact,sans-serif;font-weight:400;line-height:1;text-transform:uppercase}
-button,select,input{font:inherit;color:inherit;border-radius:0}
-button{cursor:pointer}:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
-.btn{display:block;width:100%;min-height:52px;border:2px solid var(--v);background:#fff;color:var(--v2);font:24px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;padding:10px 14px}
-.btn.f{background:var(--v);color:#fff}.btn:disabled{background:var(--gris);border-color:var(--bd);color:var(--tx2);cursor:default}
+button,select,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer}:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.btn{display:block;width:100%;min-height:52px;border:2px solid var(--v);background:#fff;color:var(--v2);font:24px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;padding:10px 14px}.btn.f{background:var(--v);color:#fff}
 svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}svg.i .r{fill:var(--v)}
-[hidden]{display:none!important}
+[hidden]{display:none!important}.mal{color:var(--mal);font-weight:600}
+main{height:100%;padding:24px 16px;display:grid;place-items:center;grid-template-rows:minmax(0,1fr)}
+.mv{width:100%;max-width:430px;height:100%;max-height:780px;background:var(--gris);display:flex;flex-direction:column;box-shadow:0 14px 34px #00270f33}
+@media(max-width:560px){main{padding:0}.mv{max-width:none;max-height:none;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-.cab{background:var(--v);color:#fff;padding:20px 16px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center}
-.cab h1{font-size:52px;text-align:center}.sw{display:flex;border:2px solid #fff}
-.sw button{border:0;background:none;color:#fff;min-height:44px;padding:8px 20px;font-size:17px}.sw [aria-pressed=true]{background:#fff;color:var(--v2);font-weight:600}
-main{position:relative;padding:28px 16px 40px;display:flex;justify-content:center;gap:36px;align-items:flex-start}
-.mv{width:100%;max-width:430px;background:var(--gris);height:800px;display:flex;flex-direction:column;position:relative;box-shadow:0 14px 34px #00270f33}
-.mv>header{background:var(--v);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.mv>header h2{font-size:34px}.mv>header p{font-size:15px}
-.tabs{display:flex;background:var(--v2)}.tabs button{flex:1;border:0;background:none;color:#fff;min-height:50px;font:24px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;padding:6px}
-.tabs [aria-pressed=true]{background:#fff;color:var(--v2)}
-.cu{flex:1;overflow-y:auto;padding:16px}
-@media(min-width:860px){.sw{display:none}.mv[hidden]{display:flex!important}}
-/* Solo voluntariado. Para recuperar coordinación: <body class="coord"> */
-body:not(.coord){height:100vh;height:100dvh;overflow:hidden}
-body:not(.coord) :is(.cab,.pie,#mv-c){display:none!important}
-body:not(.coord) main{height:100%;padding:24px 16px;align-items:center}
-body:not(.coord) .mv{height:100%;max-height:780px}
-.cu{overscroll-behavior:contain}
-@media(max-width:560px){body:not(.coord) main{padding:0}body:not(.coord) .mv{max-width:none;max-height:none;box-shadow:none}}
-</style>
-<div class="cab"><h1>Voluntarios en día de partido</h1>
-<div class="sw"><button id="sw-v" data-sw="v">Voluntaria</button><button id="sw-c" data-sw="c">Coordinador</button></div></div>
-<main>
-<style>
-.pt{background:var(--v2);color:#fff;padding:16px 18px}.pt .oro{color:var(--oro);font-size:17px;font-weight:500}
-.pt h3{font-size:62px;margin:6px 0 14px}.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.dl b{font-weight:400;color:#bfe0cb}
-.gap>*+*{margin-top:14px}.caja{background:#fff;padding:16px}.caja h3{font-size:31px;color:var(--v2);margin-bottom:10px}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ok{background:var(--claro);padding:14px 16px;color:var(--v3)}.no{background:#fbeecb;padding:14px 16px;color:#4d3c05}
-.lk{border:0;background:none;text-decoration:underline;min-height:44px;padding:0;color:inherit}
-.pasos li{counter-increment:p;padding:10px 0 10px 44px;position:relative;border-top:1px solid var(--bd)}.pasos li:first-child{border:0}
-.pasos li::before{content:counter(p);position:absolute;left:0;top:6px;font:34px/1 "League Gothic",Impact,sans-serif;color:var(--v)}.pasos{counter-reset:p}
-.qr{text-align:center}.qr svg{width:210px;height:210px;display:block;margin:0 auto 8px}.qr .lg{font-size:38px;color:var(--v2)}
-.icos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ico{background:#fff;text-align:center;padding:12px 4px;font-size:16px;line-height:1.2}.ico svg{font-size:40px;color:var(--v3);display:block;margin:0 auto 6px}
-.ico small{display:block;font-size:14px;color:var(--tx2)}.ico.ya{background:var(--claro)}.ico.nt{opacity:.62}
-</style>
-<section class="mv" id="mv-v" aria-label="Pantalla de la voluntaria"><style>
+/* acceso */
 .log{flex:1;overflow-y:auto;display:flex;flex-direction:column;background:#fff}
-.log .arr{background:var(--v);color:#fff;padding:32px 22px 26px;flex:1 0 auto;display:flex;flex-direction:column;justify-content:flex-end}
+.log .arr{background:var(--v);color:#fff;padding:32px 22px 28px;flex:1 0 auto;display:flex;flex-direction:column;justify-content:flex-end}
 .log h1{font-size:clamp(54px,17vw,74px);line-height:.95}.log .arr p{font-size:19px;margin-top:10px}
-.log form{padding:20px 22px 6px}.log label{display:block;font-weight:600;margin-bottom:6px}
-.log input{width:100%;min-height:54px;border:2px solid #7c8a80;padding:8px 12px;font-size:21px;background:#fff;margin-bottom:10px}.log input[aria-invalid=true]{border-color:#9a3412}
-.log .er{color:#9a3412;margin:-4px 0 10px}
-.perf{padding:10px 22px 20px}.perf p{font-size:16px;color:var(--tx2)}.perf div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.perf button{border:1px solid var(--v);background:#fff;color:var(--v2);min-height:46px;padding:6px 8px;font-size:16px;line-height:1.1}
+.log form{padding:26px 22px 34px}.log label{display:block;font-weight:600;margin-bottom:6px}
+.log input{width:100%;min-height:56px;border:2px solid #7c8a80;padding:8px 12px;font-size:22px;background:#fff;text-transform:uppercase}.log input[aria-invalid=true]{border-color:var(--mal)}
+.log form p{margin:8px 0 18px;color:var(--tx2);font-size:16px}.log form p.mal{color:var(--mal)}
+/* marco */
+.mv>header{background:var(--v);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mv>header h2{font-size:clamp(27px,7.6vw,33px)}.mv>header p{font-size:15px}
 .sal{border:2px solid #fff;background:none;color:#fff;min-height:44px;padding:4px 14px;font-size:16px;flex:none}
-#mv-v>header h2{font-size:clamp(27px,7.6vw,33px)}
-</style>
-<div class="log" id="log"><div class="arr"><h1>Voluntarios en día de partido</h1><p>Tu puesto, tu guía y tu pase.</p></div>
-<form id="fo" novalidate><label for="cod">Código de voluntario</label><input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="V001" aria-describedby="er"><p class="er" id="er" role="alert" hidden>Ese código no existe. Prueba con uno entre V001 y V100.</p><button class="btn f">Entrar</button></form>
-<div class="perf"><p>Acceso de prueba, con personas inventadas. Entra con un ejemplo:</p><div id="perf"></div></div></div>
-<header id="cab-v" hidden><div><h2>Voluntarios en día de partido</h2><p id="quien"></p></div><button class="sal" id="salir">Salir</button></header>
-<nav class="tabs" id="tv" hidden></nav><div class="cu gap" id="cv" hidden></div></section>
-<style>
-.red{border:2px solid #fff;background:none;color:#fff;min-height:44px;padding:4px 12px;font-size:15px;flex:none}.red.off{background:var(--oro);border-color:var(--oro);color:#3b2f05}
-.off-b{background:var(--oro);color:#3b2f05;padding:10px 16px;font-size:16px}
-.bus{background:#fff;padding:12px 16px;border-bottom:1px solid var(--bd)}.bus input{width:100%;min-height:50px;border:2px solid #7c8a80;padding:8px 12px;font-size:18px;background:#fff}
-.fil{display:flex;gap:8px;margin-top:10px}.fil button{flex:1;border:1px solid var(--v);background:#fff;color:var(--v2);min-height:44px;padding:4px;font-size:15px;line-height:1.15}.fil [aria-pressed=true]{background:var(--v2);color:#fff}
+.tabs{display:flex;background:var(--v2)}.tabs button{flex:1;border:0;background:none;color:#fff;min-height:50px;font:24px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;padding:6px}.tabs [aria-pressed=true]{background:#fff;color:var(--v2)}
+.cu{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px}.gap>*+*{margin-top:14px}
+/* voluntario */
+.pt{background:var(--v2);color:#fff;padding:16px 18px}.pt .oro{color:var(--oro);font-weight:500}.pt h3{font-size:62px;margin:6px 0 14px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.dl b{font-weight:400;color:#bfe0cb}
+.caja{background:#fff;padding:16px}.caja h3{font-size:31px;color:var(--v2);margin-bottom:10px}.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.ok{background:var(--claro);padding:14px 16px;color:var(--v3)}.no{background:#fbeecb;padding:14px 16px;color:#4d3c05}.lk{border:0;background:none;text-decoration:underline;min-height:44px;padding:0;color:inherit}
+.pasos{counter-reset:p}.pasos li{counter-increment:p;padding:10px 0 10px 44px;position:relative;border-top:1px solid var(--bd)}.pasos li:first-child{border:0}.pasos li::before{content:counter(p);position:absolute;left:0;top:6px;font:34px/1 "League Gothic",Impact,sans-serif;color:var(--v)}
+.qr{text-align:center}.qr svg{width:210px;height:210px;display:block;margin:0 auto 8px}.qr .lg{font-size:38px;color:var(--v2)}
+.icos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ico{background:#fff;text-align:center;padding:12px 4px;font-size:16px;line-height:1.2}.ico svg{font-size:40px;color:var(--v3);display:block;margin:0 auto 6px}.ico small{display:block;font-size:14px;color:var(--tx2)}.ico.ya{background:var(--claro)}.ico.nt{opacity:.62}
+/* coordinador */
+.bus{background:#fff;padding:12px 16px;border-bottom:1px solid var(--bd)}.bus input{width:100%;min-height:48px;border:2px solid #7c8a80;padding:6px 12px;font-size:18px;background:#fff}
+.fil{display:flex;gap:8px;margin-bottom:12px}.fil button{flex:1;border:1px solid var(--v);background:#fff;color:var(--v2);min-height:44px;padding:4px;font-size:16px;line-height:1.15}.fil [aria-pressed=true]{background:var(--v2);color:#fff}
+.det{background:#fff;padding:6px 16px 0}.det .cab{display:flex;align-items:center;gap:10px}.det .cab button{border:0;background:none;width:44px;height:44px;margin-left:-12px;font-size:26px;color:var(--v2);flex:none;display:grid;place-items:center}.det h3{font-size:33px;color:var(--v2)}
+.nec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}.nec div{display:flex;align-items:center}.nec div button{width:46px;height:46px;border:2px solid var(--v);background:#fff;color:var(--v2);font-size:26px;line-height:1}.nec output{width:52px;text-align:center;font:34px/1 "League Gothic",Impact,sans-serif}
+.lleva{margin-top:8px;display:flex;justify-content:space-between;gap:10px}.lleva b{font-weight:600}
+.bar{height:10px;background:var(--claro);margin:6px 0}.bar i{display:block;height:100%;background:var(--v);transition:width .25s}
+.pu{background:#fff;width:100%;border:0;text-align:left;padding:14px;display:block;margin-bottom:10px}.pu .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pu .t b{font:31px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;color:var(--v2)}.pu small{font-size:16px;color:var(--tx2);display:block}
+.vo{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--bd);background:#fff;text-align:left;padding:8px 14px;min-height:60px;line-height:1.25}.vo small{display:block;font-size:15px;color:var(--tx2)}.vo small.mal{color:var(--mal)}
+.vo i{width:28px;height:28px;border:2px solid #7c8a80;flex:none;display:grid;place-items:center;background:#fff;color:#fff;font-size:22px}.vo i svg{stroke-width:4}.vo[aria-pressed=true]{background:var(--claro)}.vo[aria-pressed=true] i{background:var(--v);border-color:var(--v)}.vo[aria-pressed=false] i svg{display:none}
 .per{background:#fff;padding:12px;margin-bottom:10px}.per .n{display:flex;justify-content:space-between;gap:8px;align-items:center}.per strong{font-size:19px;font-weight:600;line-height:1.2;display:block}.per small{font-size:15px;color:var(--tx2)}
 .lle{border:2px solid var(--v);background:#fff;color:var(--v2);min-height:44px;padding:4px 12px;flex:none;font-weight:500}.lle[aria-pressed=true]{background:var(--v);color:#fff}
-.ent{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.ent button{border:1px solid #8fa396;background:#fff;min-height:66px;padding:6px 2px;font-size:14px;line-height:1.1}
-.ent svg{font-size:28px;display:block;margin:0 auto 3px;color:var(--v3)}.ent [aria-pressed=true]{background:var(--v);color:#fff;border-color:var(--v)}.ent [aria-pressed=true] svg{color:#fff}.ent [aria-pressed=true] .r{fill:var(--v2)}
-.ent span{display:grid;place-content:center;text-align:center;background:var(--gris);font-size:14px;color:var(--tx2);line-height:1.1}
-.cnt{margin-bottom:12px;font-size:16px}.pu{background:#fff;margin-bottom:10px}.pu>button{width:100%;border:0;background:none;text-align:left;padding:14px;display:block}
-.pu .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pu .t b{font:30px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;color:var(--v2)}
-.bar{height:10px;background:var(--claro);margin:8px 0 6px}.bar i{display:block;height:100%;background:var(--v)}
-.fila{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid var(--bd);line-height:1.2}.fila small{display:block;font-size:15px;color:var(--tx2)}.baja{color:#9a3412!important;font-weight:600}
-select{min-height:44px;width:100%;border:1px solid #7c8a80;background:#fff;padding:4px 6px;font-size:16px}
-.ma{background:#fff;padding:14px;margin-bottom:10px}.ma.al{background:#fbeecb}.ma h3{font-size:30px;color:var(--v2)}.ma p{margin:4px 0 10px}.ma .dos{align-items:center}
-.to{position:absolute;left:12px;right:12px;bottom:12px;background:var(--v3);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px}.to button{border:0;background:none;color:var(--oro);min-height:44px;font-weight:600}
-.pie{background:var(--v3);color:#fff;padding:18px 16px;text-align:center}.pie button{color:#fff}
-</style>
-<section class="mv" id="mv-c" aria-label="Pantalla del coordinador"><header><div><h2>Coordinación</h2><p id="res"></p></div><button class="red" id="red"></button></header>
-<p class="off-b" id="offb" hidden></p>
-<nav class="tabs" id="tc"></nav>
-<div class="bus" id="bus"><input id="q" type="search" autocomplete="off" placeholder="Apellido o código" aria-label="Buscar por apellido o código"><div class="fil" id="fil"></div></div>
-<div class="cu" id="cc"></div><div class="to" id="to" role="status" hidden></div></section>
-</main>
-<div class="pie"><p>Las dos pantallas están conectadas: lo que marcas en una cambia en la otra.</p><button class="lk" id="reset">Empezar la demo de cero</button></div>
+.ent{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.ent button{border:1px solid #8fa396;background:#fff;min-height:66px;padding:6px 2px;font-size:14px;line-height:1.1}.ent svg{font-size:28px;display:block;margin:0 auto 3px;color:var(--v3)}.ent [aria-pressed=true]{background:var(--v);color:#fff;border-color:var(--v)}.ent [aria-pressed=true] svg{color:#fff}.ent [aria-pressed=true] .r{fill:var(--v2)}.ent span{display:grid;place-content:center;text-align:center;background:var(--gris);font-size:14px;color:var(--tx2);line-height:1.1}
+.cnt{margin-bottom:12px;font-size:16px}
+select{min-height:44px;width:100%;border:1px solid #7c8a80;background:#fff;padding:4px 6px;font-size:16px}.ma{background:#fff;padding:14px;margin-bottom:10px}.ma.al{background:#fbeecb}.ma h3{font-size:30px;color:var(--v2)}.ma p{margin:4px 0 10px}
+</style></head><body>
+<main><section class="mv">
+<div class="log" id="log"><div class="arr"><h1>Voluntarios en día de partido</h1><p>Tu puesto, tu guía y tu pase.</p></div>
+<form id="fo" novalidate><label for="cod">Código de voluntario</label><input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="er"><p id="er" aria-live="polite"></p><button class="btn f">Entrar</button></form></div>
+<header id="cab" hidden><div><h2>Voluntarios en día de partido</h2><p id="quien"></p></div><button class="sal" id="salir">Salir</button></header>
+<nav class="tabs" id="tabs" hidden></nav><div class="det" id="det" hidden></div>
+<div class="bus" id="bus" hidden><input id="q" type="search" autocomplete="off" placeholder="Buscar por apellido o código" aria-label="Buscar por apellido o código"></div>
+<div class="cu" id="cu" hidden></div>
+</section></main>
 <script>/* qrcode-generator 1.4.4, Kazuhiko Arase, MIT */
 
 var qrcode = function() {
@@ -2136,71 +2102,75 @@ const E={boc:['Bocadillo',ic('<path class="r" d="M4 17h24v3H4z"/><path d="M5 15c
 ref:['Refresco',ic('<path d="M9 7h14v20H9zM11 4h10l2 3H9z"/><path class="r" d="M9 13h14v8H9z"/>')],
 cam:['Camiseta',ic('<path class="r" d="M11 5 3 10l3 6 4-2v13h12V14l4 2 3-6-8-5c-1 3-9 3-10 0z"/>')],
 lan:['Lanyard',ic('<path d="M9 3l6 13M23 3l-6 13"/><path class="r" d="M9 16h14v12H9z"/><path stroke="#fff" d="M13 21h6M13 24h4"/>')]};
-const P={pelu:{n:'Recogida de peluches',need:26,h:'18:30',pt:'Puerta 12, junto al almacén',co:'Marta Vidal',s:['Recoge tus bolsas en el almacén de la puerta 12.','Ve con tu pareja al sector que te indique Marta.','Al descanso, recoge los peluches desde la banda. No pises el césped.','Lleva las bolsas llenas a la furgoneta de la puerta 12 y avisa a Marta.']},
-tifo:{n:'Montaje del tifo',need:34,h:'17:00',pt:'Puerta 4, grada baja',co:'Andrés Cano',s:['Busca la fila que te ha tocado en la lista de la puerta 4.','Coloca una cartulina por asiento, siempre con el color hacia arriba.','Repasa tu fila y avisa a Andrés cuando esté lista.','Al acabar el tifo, recoge las cartulinas que queden en los pasillos.']},
-acce:{n:'Apoyo en accesos',need:16,h:'18:45',pt:'Puerta 8',co:'Rocío Mena',s:['Colócate en tu torno antes de la apertura.','Ayuda a localizar la puerta y el asiento.','Si hay un problema con una entrada, avisa a Rocío.']},
+const P={pelu:{n:'Recogida de peluches',need:10,h:'18:30',pt:'Puerta 12, junto al almacén',co:'Marta Vidal',s:['Recoge tus bolsas en el almacén de la puerta 12.','Ve con tu pareja al sector que te indique Marta.','Al descanso, recoge los peluches desde la banda. No pises el césped.','Lleva las bolsas llenas a la furgoneta de la puerta 12 y avisa a Marta.']},
+tifo:{n:'Montaje del tifo',need:30,h:'17:00',pt:'Puerta 4, grada baja',co:'Andrés Cano',s:['Busca la fila que te ha tocado en la lista de la puerta 4.','Coloca una cartulina por asiento, siempre con el color hacia arriba.','Repasa tu fila y avisa a Andrés cuando esté lista.','Al acabar el tifo, recoge las cartulinas que queden en los pasillos.']},
+acce:{n:'Apoyo en accesos',need:12,h:'18:45',pt:'Puerta 8',co:'Rocío Mena',s:['Colócate en tu torno antes de la apertura.','Ayuda a localizar la puerta y el asiento.','Si hay un problema con una entrada, avisa a Rocío.']},
 acre:{n:'Acreditaciones',need:8,h:'17:30',pt:'Mesa de la puerta 2',co:'Pablo Ríos',s:['Ordena las acreditaciones por puesto.','Escanea el pase de cada voluntario y entrega la suya.','Pasa a Pablo la lista de quien no haya llegado.']},
-mate:{n:'Bocadillos y material',need:8,h:'17:30',pt:'Túnel, mesa 1',co:'Pablo Ríos',s:['Abre la lista en el móvil antes de bajar al túnel.','Busca por apellido y marca lo que se lleva cada uno.','Al subir, comprueba que los cambios se han sincronizado.']},
-fami:{n:'Zona familiar',need:8,h:'18:00',pt:'Puerta 6',co:'Rocío Mena',s:['Prepara la mesa de actividades.','Recibe a las familias y explica los turnos.','Recoge el material antes del inicio.']}};
+mate:{n:'Bocadillos y material',need:6,h:'17:30',pt:'Túnel, mesa 1',co:'Pablo Ríos',s:['Abre la lista en el móvil antes de bajar al túnel.','Busca por apellido y marca lo que se lleva cada uno.','Al subir, comprueba que los cambios se han sincronizado.']},
+fami:{n:'Zona familiar',need:6,h:'18:00',pt:'Puerta 6',co:'Rocío Mena',s:['Prepara la mesa de actividades.','Recibe a las familias y explica los turnos.','Recoge el material antes del inicio.']}};
 const A='Romero Aguilar Benítez Cabrera Delgado Escobar Fuentes Gallardo Herrera Ibáñez Jurado Lozano Márquez Navarro Ortega Peña Quintero Rivas Salas Trujillo Vargas Zamora Campos Durán Espejo'.split(' '),
 N='Lucía Mario Carmen Hugo Elena Javier Noelia Raúl Irene Sergio Paula Adrián Marina Óscar Laura Iván Clara Rubén Sara Diego'.split(' ');
-const PF=[0,28,61,83,85,92];
-const nuevo=()=>{const pool=[];for(const k in P)for(let j=0;j<P[k].need;j++)pool.push(k);
- const ps=pool.map((k,i)=>{const sin=i>93,po=sin?'':k,g={};if(i%7==3&&i<60)g.lle=1;if(i%14==3&&i<60){g.boc=1;g.ref=1}
- return{id:i,c:'V'+String(i+1).padStart(3,'0'),a:A[i%25]+' '+A[(i*7+4+Math.floor(i/25))%25],n:N[(i+Math.floor(i/20)*3)%20],po,told:po,conf:PF.includes(i)||sin?'':i%17==5?'no':i%11==6?'':'si',
- t:['boc','ref','cam','lan'].filter(e=>e=='boc'?i%9!=8:e=='ref'?i%7!=6:e=='cam'?i%5==0:i%4==0),g,s:{...g}}});
- return{yo:null,tv:'puesto',tc:'ent',sw:'v',on:true,pend:0,q:'',f:'todos',open:'',ps,
- m:[{n:'Bolsas para los peluches',d:'Almacén de la puerta 12, antes de las 18:00',r:'',ok:0},{n:'Cartulinas del tifo',d:'Grada baja, antes de las 16:30',r:'Andrés Cano',ok:1},{n:'Bocadillos y refrescos',d:'Túnel, mesa 1, antes de las 17:15',r:'Pablo Ríos',ok:0},{n:'Camisetas y lanyards',d:'Túnel, mesa 1, antes de las 17:15',r:'Pablo Ríos',ok:0},{n:'Acreditaciones ordenadas por puesto',d:'Mesa de la puerta 2, antes de las 17:15',r:'Rocío Mena',ok:0}]}};
-const K='voluntarios-demo-3';let S,und=null,tt;
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const tabs=(el,k,a)=>$(el).innerHTML=a.map(([v,t])=>`<button id="${el}-${v}" data-${k}="${v}" aria-pressed="${S[k]==v}">${t}</button>`).join('');
-const toast=(t,u)=>{und=u||null;$('to').hidden=false;$('to').innerHTML=`<span>${t}</span>${u?'<button id="und">Deshacer</button>':''}`;clearTimeout(tt);tt=setTimeout(()=>$('to').hidden=true,5000)};
-const sinc=()=>S.ps.forEach(p=>p.s={...p.g});
-const opts=p=>`<select id="mv${p.id}" data-mv="${p.id}" aria-label="Puesto de ${p.n} ${p.a}"><option value="">Sin puesto</option>${Object.keys(P).map(k=>`<option value="${k}"${p.po==k?' selected':''}>${P[k].n}</option>`).join('')}</select>`;
-const qr=c=>{try{const q=qrcode(0,'M');q.addData('DEMO-'+c);q.make();return q.createSvgTag({scalable:true,margin:0})}catch(e){return''}};
-function vol(){const p=S.ps[S.yo],k=P[p.told];tabs('tv','tv',[['puesto','Mi puesto'],['guia','Mi guía'],['pase','Mi pase']]);
- if(S.tv=='pase')return`<div class="caja qr">${qr(p.c)}<p class="lg">${p.c}</p><p>${p.s.lle?'Llegada registrada':'Enséñalo al llegar. Si no se lee, di tu apellido.'}</p></div><div class="icos">${Object.keys(E).map(e=>{const t=p.t.includes(e),y=p.s[e];return`<div class="ico ${y?'ya':t?'':'nt'}">${E[e][1]}${E[e][0]}<small>${y?'Recogido':t?'Por recoger':'No te corresponde'}</small></div>`}).join('')}</div>`;
- if(!k)return'<div class="no">Cuentan contigo, pero todavía no tienes puesto. Te avisaremos en cuanto lo asignen.</div>';
- if(S.tv=='guia')return`<div class="caja"><h3>Qué vas a hacer</h3><ol class="pasos">${k.s.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="caja"><h3>Cómo venir</h3><ul class="gap"><li>Pantalón oscuro y calzado cómodo y cerrado.</li><li>Camiseta de voluntario. Si no tienes, te la damos en el túnel.</li><li>DNI y este pase abierto o en captura, por si no hay cobertura.</li></ul></div><div class="caja"><h3>Si tienes una duda</h3><p>Pregunta a ${k.co}, que coordina tu puesto.</p></div>`;
+// Accesos del prototipo
+const AC={V001:{r:'v',i:0},C001:{r:'c',n:'Pablo Ríos'}},AYUDA='Lo tienes en el correo de tu convocatoria.',K='voluntarios-4';
+const ini0={acre:8,pelu:6,tifo:22,acce:12,mate:4};
+const nuevo=()=>{const pool=[];for(const k in ini0)for(let j=0;j<ini0[k];j++)pool.push(k);
+ return{need:Object.fromEntries(Object.keys(P).map(k=>[k,P[k].need])),m:[{n:'Bolsas para los peluches',d:'Almacén de la puerta 12, antes de las 18:00',r:'',ok:0},{n:'Cartulinas del tifo',d:'Grada baja, antes de las 16:30',r:'Andrés Cano',ok:1},{n:'Bocadillos y refrescos',d:'Túnel, mesa 1, antes de las 17:15',r:'Pablo Ríos',ok:0},{n:'Camisetas y lanyards',d:'Túnel, mesa 1, antes de las 17:15',r:'Pablo Ríos',ok:0},{n:'Acreditaciones ordenadas por puesto',d:'Mesa de la puerta 2, antes de las 17:15',r:'Rocío Mena',ok:0}],
+ ps:Array.from({length:100},(_,n)=>{const i=n?(n*37)%100:0,po=pool[i]||'';return{id:n,c:'V'+String(n+1).padStart(3,'0'),a:A[n%25]+' '+A[(n*7+4+Math.floor(n/25))%25],n:N[(n+Math.floor(n/20)*3)%20],po,conf:!n||!po?'':i%17==5?'no':i%9==6?'':'si',t:['boc','ref','cam','lan'].filter(e=>!n||(e=='boc'?n%9!=8:e=='ref'?n%7!=6:e=='cam'?n%5==0:n%4==0)),g:{}}})}};
+// D: datos compartidos por todas las pantallas. U: lo que ve esta pantalla
+let D=nuevo(),U={ac:'',tv:'puesto',tc:'pue',pu:'',q:'',fe:'todos',fp:'dis'};
+const lee=()=>{try{const g=JSON.parse(localStorage.getItem(K));if(g?.ps)D=g}catch(e){}},guarda=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),az=(a,b)=>a.a.localeCompare(b.a,'es')||a.id-b.id;
+const bus=p=>{const q=norm(U.q.trim());return!q||norm(p.a+' '+p.n+' '+p.a+' '+p.c).includes(q)};
+const lleva=k=>D.ps.filter(p=>p.po==k&&p.conf!='no').length;
+const est=k=>{const f=D.need[k]-lleva(k);return f>0?`<span class="mal">${f==1?'Falta 1':'Faltan '+f}</span>`:f<0?`Completo, ${-f} de más`:'Completo'};
+const bar=k=>`<div class="bar"><i style="width:${Math.min(100,lleva(k)/D.need[k]*100)}%"></i></div>`;
+const chips=(k,a)=>`<div class="fil">${a.map(([v,t])=>`<button id="${k}-${v}" data-${k}="${v}" aria-pressed="${U[k]==v}">${t}</button>`).join('')}</div>`;
+const qr=c=>{const q=qrcode(0,'M');q.addData(c);q.make();return q.createSvgTag({scalable:true,margin:0})};
+const nadie='<div class="caja">No hay nadie con esa búsqueda. Prueba con el otro apellido o con el código.</div>';
+function vol(p){const k=P[p.po];
+ if(U.tv=='pase')return`<div class="caja qr">${qr(p.c)}<p class="lg">${p.c}</p><p>${p.g.lle?'Llegada registrada':'Enséñalo al llegar. Si no se lee, di tu apellido.'}</p></div><div class="icos">${Object.keys(E).map(e=>{const t=p.t.includes(e),y=p.g[e];return`<div class="ico ${y?'ya':t?'':'nt'}">${E[e][1]}${E[e][0]}<small>${y?'Recogido':t?'Por recoger':'No incluido'}</small></div>`}).join('')}</div>`;
+ if(!k)return'<div class="caja"><h3>Aún no tienes puesto</h3><p>Tu coordinador lo está asignando. Lo verás aquí en cuanto esté.</p></div>';
+ if(U.tv=='guia')return`<div class="caja"><h3>Qué vas a hacer</h3><ol class="pasos">${k.s.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="caja"><h3>Cómo venir</h3><ul class="gap"><li>Pantalón oscuro y calzado cómodo y cerrado.</li><li>Camiseta de voluntario. Si no tienes, te la damos en el túnel.</li><li>DNI y este pase abierto o en captura, por si no hay cobertura.</li></ul></div><div class="caja"><h3>Si tienes una duda</h3><p>Pregunta a ${k.co}, que coordina tu puesto.</p></div>`;
  return`<div class="pt"><p class="oro">Mañana te toca</p><h3>${k.n}</h3><div class="dl"><b>Llegada</b><span>${k.h}</span><b>Dónde</b><span>${k.pt}</span><b>Coordina</b><span>${k.co}</span></div></div>
  ${p.conf=='si'?'<div class="ok"><p>Has confirmado que vienes. Te esperamos.</p><button class="lk" id="cf0" data-cf="">Cambiar respuesta</button></div>':p.conf=='no'?'<div class="no"><p>Hemos avisado a tu coordinador de que no puedes venir.</p><button class="lk" id="cf0" data-cf="">Cambiar respuesta</button></div>':'<div class="dos"><button class="btn f" id="cfs" data-cf="si">Voy</button><button class="btn" id="cfn" data-cf="no">No puedo ir</button></div>'}
  <div class="caja"><h3>Antes de salir</h3><p>Lee tu guía, son ${k.s.length} pasos, y haz una captura de tu pase.</p></div>`}
-function filtra(){const q=norm(S.q.trim());return S.ps.filter(p=>(!q||norm(p.a+' '+p.n).includes(q)||norm(p.n+' '+p.a).includes(q)||norm(p.c).includes(q))&&(S.f=='todos'||(S.f=='lle'?!p.g.lle:p.t.some(e=>!p.g[e])))).sort((a,b)=>a.a.localeCompare(b.a,'es'))}
-function ent(){const l=filtra(),q=e=>S.ps.filter(p=>p.t.includes(e)&&!p.g[e]).length;
- return`<p class="cnt">Quedan por entregar <b>${q('boc')}</b> bocadillos, <b>${q('ref')}</b> refrescos, <b>${q('cam')}</b> camisetas y <b>${q('lan')}</b> lanyards.</p>`+(l.map(p=>`<div class="per"><div class="n"><div><strong>${p.a}, ${p.n}</strong><small>${p.c}, ${p.po?P[p.po].n:'sin puesto'}</small></div><button class="lle" id="l${p.id}" data-g="${p.id}-lle" aria-pressed="${!!p.g.lle}">${p.g.lle?'Ha llegado':'Llegada'}</button></div><div class="ent">${Object.keys(E).map(e=>p.t.includes(e)?`<button id="${e}${p.id}" data-g="${p.id}-${e}" aria-pressed="${!!p.g[e]}">${E[e][1]}${p.g[e]?'Entregado':E[e][0]}</button>`:`<span>${E[e][0]}<br>no</span>`).join('')}</div></div>`).join('')||'<div class="caja">No hay nadie con esa búsqueda. Prueba con el otro apellido o con el código del pase.</div>')}
-function pue(){const av=S.ps.filter(p=>p.po!=p.told).length,sp=S.ps.filter(p=>!p.po),f=p=>`<div class="fila"><span>${p.a}, ${p.n}<small class="${p.conf=='no'?'baja':''}">${p.po!=p.told?'Aviso sin enviar':p.conf=='si'?'Confirmado':p.conf=='no'?'No puede venir':p.po?'Sin responder':'Convocado'}</small></span>${opts(p)}</div>`;
- return`<button class="btn f" id="env" ${av?'':'disabled'}>${av?`Enviar ${av} ${av==1?'aviso':'avisos'}`:'Avisos enviados'}</button><div style="height:14px"></div>`+(sp.length?`<div class="pu"><div style="padding:14px" class="t"><b>Sin puesto</b><span>${sp.length} personas</span></div>${sp.map(f).join('')}</div>`:'')+Object.keys(P).map(k=>{const l=S.ps.filter(p=>p.po==k),si=l.filter(p=>p.conf=='si'&&p.po==p.told).length,no=l.filter(p=>p.conf=='no').length,falta=P[k].need-l.length+no;
- return`<div class="pu"><button id="op-${k}" data-op="${k}" aria-expanded="${S.open==k}"><span class="t"><b>${P[k].n}</b><span>${S.open==k?'Cerrar':'Ver'}</span></span><div class="bar"><i style="width:${Math.min(100,si/P[k].need*100)}%"></i></div>${si} de ${P[k].need} confirmados${falta>0?`, <span class="baja">${falta==1?'falta 1':'faltan '+falta}</span>`:''}</button>${S.open==k?l.sort((a,b)=>(b.conf=='no')-(a.conf=='no')||a.a.localeCompare(b.a,'es')).map(f).join(''):''}</div>`}).join('')}
-function mat(){const R=[...new Set(Object.values(P).map(p=>p.co))];return S.m.map((m,i)=>`<div class="ma ${m.r?'':'al'}"><h3>${m.n}</h3><p>${m.d}${m.r?'':'<br><span class="baja">Nadie se encarga todavía</span>'}</p><div class="dos"><select id="r${i}" data-r="${i}" aria-label="Responsable de ${m.n}"><option value="">Sin asignar</option>${R.map(r=>`<option${m.r==r?' selected':''}>${r}</option>`).join('')}</select><button class="lle" id="ok${i}" data-ok="${i}" aria-pressed="${!!m.ok}">${m.ok?'En su sitio':'Marcar listo'}</button></div></div>`).join('')}
-function pinta(arriba){const f=document.activeElement?.id,y=$('cc').scrollTop;
- document.querySelectorAll('[data-sw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sw==S.sw));$('mv-v').hidden=S.sw!='v';$('mv-c').hidden=S.sw!='c';
- const den=S.yo!=null;$('log').hidden=den;for(const i of['cab-v','tv','cv'])$(i).hidden=!den;if(den){$('quien').textContent=S.ps[S.yo].n+' '+S.ps[S.yo].a.split(' ')[0]+'. Mañana a las 21:00, en casa';$('cv').innerHTML=vol()}tabs('tc','tc',[['ent','Entregas'],['pue','Puestos'],['mat','Material']]);
- $('res').textContent=S.ps.filter(p=>p.g.lle).length+' de '+S.ps.length+' han llegado';
- $('red').textContent=S.on?'Con cobertura':'Sin cobertura';$('red').className='red'+(S.on?'':' off');$('offb').hidden=S.on;
- $('offb').textContent=S.pend?`${S.pend} ${S.pend==1?'cambio guardado':'cambios guardados'} en este móvil. ${S.pend==1?'Se enviará':'Se enviarán'} al recuperar la señal.`:'Puedes seguir marcando. Todo se guarda en este móvil.';
- $('bus').hidden=S.tc!='ent';$('fil').innerHTML=[['todos','Todos'],['lle','Sin llegar'],['rec','Les falta recoger']].map(([v,t])=>`<button id="f-${v}" data-f="${v}" aria-pressed="${S.f==v}">${t}</button>`).join('');
- if($('q').value!=S.q)$('q').value=S.q;
- $('cc').innerHTML=S.tc=='ent'?ent():S.tc=='pue'?pue():mat();$('cc').scrollTop=arriba?0:y;
- if(f&&document.activeElement?.id!=f)$(f)?.focus({preventScroll:true});
- try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-const entra=i=>{S.yo=i;S.tv='puesto';$('cv').scrollTop=0;$('er').hidden=true;$('cod').removeAttribute('aria-invalid');document.activeElement?.blur()};
-$('perf').innerHTML=PF.map(i=>{let j=i,k;for(k in P){if(j<P[k].need)break;j-=P[k].need}return`<button type="button" id="pf${i}" data-en="${i}">${P[k].n}</button>`}).join('');
-$('fo').addEventListener('submit',e=>{e.preventDefault();const m=/^v?0*(\d{1,3})$/i.exec($('cod').value.trim()),n=m?+m[1]:0;if(n>0&&n<=S.ps.length){entra(n-1);pinta()}else{$('er').hidden=false;$('cod').setAttribute('aria-invalid','true');$('cod').focus()}});
-const marca=(i,e)=>{const p=S.ps[i];p.g[e]=p.g[e]?0:1;if(S.on)sinc();else S.pend++};
-document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!S)return;const d=b.dataset;let up=0;
- if(d.en)entra(+d.en);else if(b.id=='salir'){S.yo=null;$('cod').value=''}else if(d.sw)S.sw=d.sw;else if(d.tv){S.tv=d.tv;$('cv').scrollTop=0}else if(d.tc){S.tc=d.tc;up=1}else if(d.f){S.f=d.f;up=1}
- else if(d.cf!==undefined)S.ps[S.yo].conf=d.cf;
- else if(d.op)S.open=S.open==d.op?'':d.op;
- else if(d.ok)S.m[d.ok].ok=S.m[d.ok].ok?0:1;
- else if(d.g){const[i,e]=d.g.split('-'),p=S.ps[i];marca(i,e);toast(`${p.n} ${p.a.split(' ')[0]}: ${e=='lle'?'llegada':E[e][0].toLowerCase()} ${p.g[e]?(e=='lle'?'registrada':'marcado'):(e=='lle'?'quitada':'desmarcado')}`,()=>marca(i,e))}
- else if(b.id=='und'){und?.();$('to').hidden=true}
- else if(b.id=='red'){S.on=!S.on;if(S.on){sinc();if(S.pend)toast(S.pend==1?'1 cambio sincronizado':S.pend+' cambios sincronizados');S.pend=0}}
- else if(b.id=='env'){let n=0;S.ps.forEach(p=>{if(p.po!=p.told){p.told=p.po;p.conf='';n++}});toast(n==1?'1 aviso enviado (simulado)':n+' avisos enviados (simulado)')}
- else if(b.id=='reset'){const sw=S.sw;S=nuevo();S.sw=sw;$('to').hidden=true;up=1}else return;
- pinta(up)});
-document.addEventListener('change',ev=>{const d=ev.target.dataset;if(d.mv){S.ps[d.mv].po=ev.target.value;pinta()}else if(d.r){S.m[d.r].r=ev.target.value;pinta()}});
-$('q').addEventListener('input',e=>{S.q=e.target.value;pinta(1)});
-const ini=d=>{let g;try{g=JSON.parse(localStorage.getItem(K))}catch(e){}S=d?.ps?d:g?.ps?g:nuevo();if(!document.body.classList.contains('coord'))S.sw='v';pinta()};
-const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(ini):ini(h?.data);
+const pue=()=>`<p class="cnt">Partido en casa, mañana a las 21:00. Quedan <b>${D.ps.filter(p=>!p.po).length}</b> voluntarios sin puesto.</p>`+Object.keys(P).map(k=>`<button class="pu" id="pu-${k}" data-pu="${k}"><span class="t"><b>${P[k].n}</b><span>${est(k)}</span></span>${bar(k)}<small>Llevas ${lleva(k)} de ${D.need[k]}</small></button>`).join('');
+const cabDet=k=>`<div class="cab"><button id="atras" aria-label="Volver a los puestos">${ic('<path stroke-width="4" d="M20 6 10 16l10 10"/>')}</button><h3>${P[k].n}</h3></div><div class="nec"><span>¿Cuántos necesitas?</span><div><button id="menos" data-ne="-1" aria-label="Uno menos">−</button><output>${D.need[k]}</output><button id="mas" data-ne="1" aria-label="Uno más">+</button></div></div><div class="lleva" role="status"><b>Llevas ${lleva(k)} de ${D.need[k]}</b><span>${est(k)}</span></div>${bar(k)}`;
+function eli(k){const el=D.ps.filter(p=>p.po==k),di=D.ps.filter(p=>!p.po||p.po==k),l=(U.fp=='ele'?el:di).filter(bus).sort(az);
+ return chips('fp',[['dis','Disponibles'],['ele','Elegidos ('+el.length+')']])+(l.map(p=>`<button class="vo" id="vo${p.id}" data-vo="${p.id}" aria-pressed="${p.po==k}"><i>${ic('<path d="m6 17 7 7L26 8"/>')}</i><span>${p.a}, ${p.n}<small class="${p.po&&p.conf=='no'?'mal':''}">${p.c}${p.po?', '+(p.conf=='si'?'ha confirmado':p.conf=='no'?'no puede ir':'sin responder'):''}</small></span></button>`).join('')||(U.q?nadie:'<div class="caja">Todavía no has elegido a nadie. Entra en Disponibles y marca a quien quieras.</div>'))}
+function ent(){const v=D.ps.filter(p=>p.po&&p.conf!='no'),q=e=>v.filter(p=>p.t.includes(e)&&!p.g[e]).length,l=v.filter(p=>bus(p)&&(U.fe=='todos'||(U.fe=='lle'?!p.g.lle:p.t.some(e=>!p.g[e])))).sort(az);
+ return chips('fe',[['todos','Todos'],['lle','Sin llegar'],['rec','Por recoger']])+`<p class="cnt">Han llegado <b>${v.filter(p=>p.g.lle).length}</b> de ${v.length}. Quedan <b>${q('boc')}</b> bocadillos, <b>${q('ref')}</b> refrescos, <b>${q('cam')}</b> camisetas y <b>${q('lan')}</b> lanyards.</p>`+(l.map(p=>`<div class="per"><div class="n"><div><strong>${p.a}, ${p.n}</strong><small>${p.c}, ${P[p.po].n}</small></div><button class="lle" id="l${p.id}" data-g="${p.id}-lle" aria-pressed="${!!p.g.lle}">${p.g.lle?'Ha llegado':'Llegada'}</button></div><div class="ent">${Object.keys(E).map(e=>p.t.includes(e)?`<button id="${e}${p.id}" data-g="${p.id}-${e}" aria-pressed="${!!p.g[e]}">${E[e][1]}${p.g[e]?'Entregado':E[e][0]}</button>`:`<span>${E[e][0]}<br>no</span>`).join('')}</div></div>`).join('')||nadie)}
+const mat=()=>{const R=[...new Set(Object.values(P).map(p=>p.co))];return D.m.map((m,i)=>`<div class="ma ${m.r?'':'al'}"><h3>${m.n}</h3><p>${m.d}${m.r?'':'<br><span class="mal">Nadie se encarga todavía</span>'}</p><div class="dos"><select id="r${i}" data-r="${i}" aria-label="Responsable de ${m.n}"><option value="">Sin asignar</option>${R.map(r=>`<option${m.r==r?' selected':''}>${r}</option>`).join('')}</select><button class="lle" id="ok${i}" data-ok="${i}" aria-pressed="${!!m.ok}">${m.ok?'En su sitio':'Marcar listo'}</button></div></div>`).join('')};
+function pinta(arriba){const f=document.activeElement?.id,y=$('cu').scrollTop,a=AC[U.ac],c=a?.r=='c',det=c&&U.tc=='pue'&&U.pu;
+ $('log').hidden=!!a;$('cab').hidden=$('cu').hidden=!a;$('tabs').hidden=!a||!!det;$('det').hidden=!det;$('bus').hidden=!(det||c&&U.tc=='ent');
+ if(a){const k=c?'tc':'tv',p=D.ps[a.i];$('quien').textContent=c?a.n+', coordinación':p.n+' '+p.a.split(' ')[0]+'. Mañana a las 21:00, en casa';
+ $('tabs').innerHTML=(c?[['pue','Puestos'],['ent','Entregas'],['mat','Material']]:[['puesto','Mi puesto'],['guia','Mi guía'],['pase','Mi pase']]).map(([v,t])=>`<button id="t-${v}" data-${k}="${v}" aria-pressed="${U[k]==v}">${t}</button>`).join('');
+ if(det)$('det').innerHTML=cabDet(U.pu);if($('q').value!=U.q)$('q').value=U.q;
+ $('cu').className='cu'+(c?'':' gap');$('cu').innerHTML=c?det?eli(U.pu):U.tc=='pue'?pue():U.tc=='ent'?ent():mat():vol(p);$('cu').scrollTop=arriba?0:y;
+ if(f&&document.activeElement?.id!=f)$(f)?.focus({preventScroll:true})}
+ try{sessionStorage.setItem(K,JSON.stringify(U))}catch(e){}}
+const error=t=>{$('er').textContent=t||AYUDA;$('er').className=t?'mal':'';t?$('cod').setAttribute('aria-invalid','true'):$('cod').removeAttribute('aria-invalid')};
+$('fo').addEventListener('submit',e=>{e.preventDefault();const c=$('cod').value.trim().toUpperCase();
+ if(!AC[c]){error(c?'Ese código no es correcto. Revísalo en el correo de tu convocatoria.':'Escribe tu código para entrar.');$('cod').focus();return}
+ error();$('cod').value='';$('cod').blur();Object.assign(U,{ac:c,tv:'puesto',tc:'pue',pu:'',q:''});pinta(1)});
+$('cod').addEventListener('input',()=>error());
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;let up=0,w=0;
+ if(b.id=='salir'){U.ac='';pinta();return}
+ if(d.tv){U.tv=d.tv;up=1}else if(d.tc){U.tc=d.tc;U.q='';up=1}else if(d.fe){U.fe=d.fe;up=1}else if(d.fp){U.fp=d.fp;up=1}
+ else if(d.pu){U.pu=d.pu;U.q='';U.fp='dis';up=1}else if(b.id=='atras'){U.pu='';U.q='';up=1}
+ else{lee();w=1;
+ if(d.cf!==undefined)D.ps[AC[U.ac].i].conf=d.cf;
+ else if(d.ne)D.need[U.pu]=Math.max(1,D.need[U.pu]+ +d.ne);
+ else if(d.vo){const p=D.ps[d.vo];p.po=p.po==U.pu?'':U.pu;p.conf=''}
+ else if(d.ok)D.m[d.ok].ok=D.m[d.ok].ok?0:1;
+ else if(d.g){const[i,e]=d.g.split('-');D.ps[i].g[e]=D.ps[i].g[e]?0:1}
+ else return}
+ if(w)guarda();pinta(up)});
+document.addEventListener('change',ev=>{const r=ev.target.dataset.r;if(r){lee();D.m[r].r=ev.target.value;guarda();pinta()}});
+$('q').addEventListener('input',e=>{U.q=e.target.value;pinta(1)});
+addEventListener('storage',e=>{if(e.key==K){lee();pinta()}});
+error();
+const ini=d=>{try{Object.assign(U,JSON.parse(sessionStorage.getItem(K)))}catch(e){}if(d?.U){U=d.U;D=d.D}lee();pinta()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({U,D}));h?.ready?h.ready(ini):ini(h?.data);
 }
 </script></body></html>
