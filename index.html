@@ -72,7 +72,7 @@ select{min-height:48px;width:100%;border:2px solid #6c7a70;background:#fff;paddi
 .to .fl{position:absolute;width:16px;height:16px;background:#16244a;transform:rotate(45deg);bottom:-8px}
 .re b{flex:none}.re .h .ci.k{background:var(--v);color:#fff}.tr li>div{flex:1}.ci{position:relative}.ln{display:flex;justify-content:space-between;gap:8px}.es{flex:none;background:var(--oro);color:#1d241f;font-weight:600;padding:0 8px}.h .es{background:var(--v);color:#fff}.mk{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;background:var(--oro);color:#1d241f}.h .mk{background:var(--v);color:#fff}.ci .mk svg{width:16px;height:16px;stroke-width:3}
 .btn[aria-pressed=true]{background:var(--v);color:#fff}.vac{text-align:center;padding:32px 24px}.vac .ci{background:var(--claro);margin:0 auto 16px}.vac p+p{margin-top:8px}.ven h3{color:var(--v2);margin-bottom:8px}
-dialog{border:0;padding:24px;width:min(400px,calc(100vw - 32px));color:var(--tx);background:#fff}dialog::backdrop{background:#00270fb3}.cx{position:absolute;top:12px;right:12px;width:48px;height:48px;border:0;background:none;padding:4px}.cx span{width:40px;height:40px;border-radius:50%;background:#e4e9e6;color:var(--tx);display:grid;place-items:center}.cx:hover span{background:var(--bd)}dialog h3{padding-right:40px;color:var(--v2);font-size:32px;line-height:32px;text-wrap:balance}dialog p{margin:16px 0 0}dialog .bt{margin-top:24px}dialog .bt{display:grid;gap:8px}
+dialog{border:0;padding:24px;width:min(400px,calc(100vw - 32px));color:var(--tx);background:#fff}dialog::backdrop{background:#00270fb3}.cx{position:absolute;top:12px;right:12px;width:48px;height:48px;border:0;background:none;padding:4px}.cx span{width:40px;height:40px;border-radius:50%;background:#e4e9e6;color:var(--tx);display:grid;place-items:center}.cx:focus-visible,dialog:focus,dialog:focus-visible{outline:0;box-shadow:none}.cx:focus-visible span{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--v)}.cx:hover span{background:var(--bd)}dialog h3{padding-right:40px;color:var(--v2);font-size:32px;line-height:32px;text-wrap:balance}dialog p{margin:16px 0 0}dialog .bt{margin-top:24px}dialog .bt{display:grid;gap:8px}
 .btn:disabled{border-color:var(--bd);color:var(--tx2);cursor:default}.ven p{margin-top:8px;color:var(--tx2)}
 .qa{border:0;background:none;width:48px;height:48px;margin-right:-16px;display:grid;place-items:center;color:var(--tx2);flex:none}.mn .num{position:absolute;top:4px;left:calc(50% + 12px);min-width:24px;height:24px;border-radius:24px;background:var(--oro);color:#1d241f;font:600 16px/24px "Fira Sans Condensed",sans-serif;text-align:center}
 /* pase ampliado */
@@ -87,8 +87,8 @@ dialog{border:0;padding:24px;width:min(400px,calc(100vw - 32px));color:var(--tx)
 <div class="bus" id="bus" hidden><label for="q"><span id="lupa" aria-hidden="true" style="display:flex"></span><input id="q" type="search" autocomplete="off" placeholder="Buscar por apellido o código" aria-label="Buscar por apellido o código"></label></div>
 <div class="wr" id="wr" hidden><div class="cu" id="cu"></div></div><nav class="mn" id="tabs" aria-label="Secciones" hidden></nav>
 <div class="to" id="to" role="status" hidden></div>
-<dialog id="pz" aria-labelledby="pzn"><button class="cx" id="pzx" aria-label="Cerrar"><span></span></button><div id="pzc"></div></dialog>
-<dialog id="dlg" aria-labelledby="dt"><button class="cx" id="dx" aria-label="Cerrar y dejar la respuesta como está"><span></span></button><h3 id="dt">Tu coordinador buscará a otra persona</h3><p>Si nos confirmas que no puedes venir, avisaremos a la persona encargada de tu puesto.</p><p>Después no podrás volver a cambiarlo.</p><div class="bt"><button class="btn f" id="dsi">Confirmar que no voy</button><button class="btn" id="dno">Mantener mi puesto</button></div></dialog></section></main>
+<dialog id="pz" tabindex="-1" autofocus aria-labelledby="pzn"><button class="cx" id="pzx" aria-label="Cerrar"><span></span></button><div id="pzc"></div></dialog>
+<dialog id="dlg" tabindex="-1" autofocus aria-labelledby="dt"><button class="cx" id="dx" aria-label="Cerrar y dejar la respuesta como está"><span></span></button><h3 id="dt">Tu coordinador buscará a otra persona</h3><p>Si nos confirmas que no puedes venir, avisaremos a la persona encargada de tu puesto.</p><p>Después no podrás volver a cambiarlo.</p><div class="bt"><button class="btn f" id="dsi">Confirmar que no voy</button><button class="btn" id="dno">Mantener mi puesto</button></div></dialog></section></main>
 <script>/* qrcode-generator 1.4.4, Kazuhiko Arase, MIT */
 
 var qrcode = function() {
@@ -2182,7 +2182,7 @@ const CF={tr:'cortina',av:'globo'},quieto=matchMedia('(prefers-reduced-motion: r
 const TB={c:['pue','ent','mat'],v:['puesto','guia','pase']},pos=()=>{const c=AC[U.ac]?.r=='c';return Math.max(0,TB[c?'c':'v'].indexOf(c?U.tc:U.tv))};
 // Quien está seleccionado viene por defecto. Solo puede avisar de que no va, y no se deshace desde aquí
 let und=null,tt;const cierra=()=>{clearTimeout(tt);$('to').hidden=true};
-function responde(v){cierra();lee();if(v=='no'&&D.ps[AC[U.ac].i].conf!='no')$('dlg').showModal()}
+function responde(v){cierra();lee();if(v=='no'&&D.ps[AC[U.ac].i].conf!='no')($('dlg').showModal(),$('dlg').focus())}
 function noVa(){lee();const id=AC[U.ac].i,p=D.ps[id],d=new Date();p.conf='no';D.av=[{id,po:p.po,h:d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')},...D.av.filter(x=>x.id!=id)];guarda();pinta();
  avisa('<b>Vale, no puedes venir.</b><br>Hemos avisado a tu coordinador.','ok',null,'#cfno')}
 function avisa(t,ico,deshacer,ancla){und=deshacer;const e=$('to');clearTimeout(tt);e.hidden=false;e.style.cssText='';e.innerHTML=`<p>${t}</p>${deshacer?'<button id="und">Deshacer</button>':''}<button id="cie" aria-label="Cerrar aviso">${i('x')}</button>`;
@@ -2224,7 +2224,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  if(b.id=='dno'||b.id=='dx')return $('dlg').close();if(b.id=='dsi'){$('dlg').close();return noVa()}if(d.cf)return responde(d.cf);
  if(b.id=='und'){const f=und;cierra();lee();f?.();guarda();pinta();return}
  if(b.id=='pzx')return $('pz').close();
- if(b.id=='verp'){const p=D.ps[AC[U.ac].i];$('pzc').innerHTML=`${AVV}<h2 id="pzn">${p.n} ${p.a.split(' ')[0]}</h2><div class="qg" role="img" aria-label="Código QR de tu pase">${qr(p.c)}</div><p class="t32">${p.c}</p><p>Si no se lee, di tu apellido.</p>`;$('pz').showModal();navigator.wakeLock?.request('screen').then(w=>$('pz').open?luz=w:w.release()).catch(()=>{});return}
+ if(b.id=='verp'){const p=D.ps[AC[U.ac].i];$('pzc').innerHTML=`${AVV}<h2 id="pzn">${p.n} ${p.a.split(' ')[0]}</h2><div class="qg" role="img" aria-label="Código QR de tu pase">${qr(p.c)}</div><p class="t32">${p.c}</p><p>Si no se lee, di tu apellido.</p>`;$('pz').showModal();$('pz').focus();navigator.wakeLock?.request('screen').then(w=>$('pz').open?luz=w:w.release()).catch(()=>{});return}
  const va=(k,v)=>{const l=TB[k=='tc'?'c':'v'],n=Math.sign(l.indexOf(v)-l.indexOf(U[k]));if(!n)return;cierra();pasa(n,()=>{U[k]=v;U.q='';pinta(1)})};
  if(d.tv)return va('tv',d.tv);if(d.tc)return va('tc',d.tc);
  if(d.pu)return pasa(1,()=>{U.pu=d.pu;U.q='';U.fp='dis';pinta(1)});if(b.id=='atras')return pasa(-1,()=>{U.pu='';U.q='';pinta(1)});
