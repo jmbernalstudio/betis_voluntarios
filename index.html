@@ -2213,7 +2213,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  if(d.pu)return pasa(1,()=>{U.pu=d.pu;U.q='';U.fp='dis';pinta(1)});if(b.id=='atras')return pasa(-1,()=>{U.pu='';U.q='';pinta(1)});
  if(d.fe){U.fe=d.fe;up=1}else if(d.fp){U.fp=d.fp;up=1}
  else{lee();w=1;
- if(d.cf){const p=D.ps[AC[U.ac].i],an=p.conf;if(an==d.cf)return;p.conf=d.cf;av=()=>avisa(d.cf=='si'?'<b>¡Contamos contigo!</b><br>Tu coordinador ya lo sabe.':'<b>Vale, no puedes venir.</b><br>Tu coordinador ya lo sabe.',d.cf=='si'?'ok':'aviso',()=>p0().conf=an,'#cf'+d.cf)}
+ if(d.cf){const p=D.ps[AC[U.ac].i],an=p.conf;if(an==d.cf)return;p.conf=d.cf;av=()=>avisa(d.cf=='si'?'<b>¡Contamos contigo!</b><br>Hemos avisado a tu coordinador.':'<b>Vale, no puedes venir.</b><br>Hemos avisado a tu coordinador.',d.cf=='si'?'ok':'aviso',()=>p0().conf=an,'#cf'+d.cf)}
  else if(d.he){const p=D.ps[AC[U.ac].i];p.h=Math.max(0,(p.h||0)+ +d.he);const k=P[p.po],h=p.h;if(+d.he>0)av=()=>avisa(h<k.s.length?`<b>Paso ${h} hecho</b><br>Ahora: ${k.s[h][2].toLowerCase()}`:'<b>¡Todo hecho!</b><br>Gracias por tu ayuda.','ok',()=>p0().h=h-1,h<k.s.length?'.ruta .a .ps':'.ruta li:last-child .ps');else cierra()}
  else if(d.ne)D.need[U.pu]=Math.max(1,D.need[U.pu]+ +d.ne);
  else if(d.vo){const p=D.ps[d.vo];p.po=p.po==U.pu?'':U.pu;p.conf='';p.h=0}
