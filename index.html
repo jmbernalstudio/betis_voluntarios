@@ -59,8 +59,23 @@ body:not(.coord) .mv{height:100%;max-height:780px}
 .icos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ico{background:#fff;text-align:center;padding:12px 4px;font-size:16px;line-height:1.2}.ico svg{font-size:40px;color:var(--v3);display:block;margin:0 auto 6px}
 .ico small{display:block;font-size:14px;color:var(--tx2)}.ico.ya{background:var(--claro)}.ico.nt{opacity:.62}
 </style>
-<section class="mv" id="mv-v" aria-label="Pantalla de la voluntaria"><header><div><h2>Hola, Lucía</h2><p>Partido en casa, mañana a las 21:00</p></div></header>
-<nav class="tabs" id="tv"></nav><div class="cu gap" id="cv"></div></section>
+<section class="mv" id="mv-v" aria-label="Pantalla de la voluntaria"><style>
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;background:#fff}
+.log .arr{background:var(--v);color:#fff;padding:32px 22px 26px;flex:1 0 auto;display:flex;flex-direction:column;justify-content:flex-end}
+.log h1{font-size:clamp(54px,17vw,74px);line-height:.95}.log .arr p{font-size:19px;margin-top:10px}
+.log form{padding:20px 22px 6px}.log label{display:block;font-weight:600;margin-bottom:6px}
+.log input{width:100%;min-height:54px;border:2px solid #7c8a80;padding:8px 12px;font-size:21px;background:#fff;margin-bottom:10px}.log input[aria-invalid=true]{border-color:#9a3412}
+.log .er{color:#9a3412;margin:-4px 0 10px}
+.perf{padding:10px 22px 20px}.perf p{font-size:16px;color:var(--tx2)}.perf div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.perf button{border:1px solid var(--v);background:#fff;color:var(--v2);min-height:46px;padding:6px 8px;font-size:16px;line-height:1.1}
+.sal{border:2px solid #fff;background:none;color:#fff;min-height:44px;padding:4px 14px;font-size:16px;flex:none}
+#mv-v>header h2{font-size:clamp(27px,7.6vw,33px)}
+</style>
+<div class="log" id="log"><div class="arr"><h1>Voluntarios en día de partido</h1><p>Tu puesto, tu guía y tu pase.</p></div>
+<form id="fo" novalidate><label for="cod">Código de voluntario</label><input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="V001" aria-describedby="er"><p class="er" id="er" role="alert" hidden>Ese código no existe. Prueba con uno entre V001 y V100.</p><button class="btn f">Entrar</button></form>
+<div class="perf"><p>Acceso de prueba, con personas inventadas. Entra con un ejemplo:</p><div id="perf"></div></div></div>
+<header id="cab-v" hidden><div><h2>Voluntarios en día de partido</h2><p id="quien"></p></div><button class="sal" id="salir">Salir</button></header>
+<nav class="tabs" id="tv" hidden></nav><div class="cu gap" id="cv" hidden></div></section>
 <style>
 .red{border:2px solid #fff;background:none;color:#fff;min-height:44px;padding:4px 12px;font-size:15px;flex:none}.red.off{background:var(--oro);border-color:var(--oro);color:#3b2f05}
 .off-b{background:var(--oro);color:#3b2f05;padding:10px 16px;font-size:16px}
@@ -2129,22 +2144,23 @@ mate:{n:'Bocadillos y material',need:8,h:'17:30',pt:'Túnel, mesa 1',co:'Pablo R
 fami:{n:'Zona familiar',need:8,h:'18:00',pt:'Puerta 6',co:'Rocío Mena',s:['Prepara la mesa de actividades.','Recibe a las familias y explica los turnos.','Recoge el material antes del inicio.']}};
 const A='Romero Aguilar Benítez Cabrera Delgado Escobar Fuentes Gallardo Herrera Ibáñez Jurado Lozano Márquez Navarro Ortega Peña Quintero Rivas Salas Trujillo Vargas Zamora Campos Durán Espejo'.split(' '),
 N='Lucía Mario Carmen Hugo Elena Javier Noelia Raúl Irene Sergio Paula Adrián Marina Óscar Laura Iván Clara Rubén Sara Diego'.split(' ');
+const PF=[0,28,61,83,85,92];
 const nuevo=()=>{const pool=[];for(const k in P)for(let j=0;j<P[k].need;j++)pool.push(k);
  const ps=pool.map((k,i)=>{const sin=i>93,po=sin?'':k,g={};if(i%7==3&&i<60)g.lle=1;if(i%14==3&&i<60){g.boc=1;g.ref=1}
- return{id:i,c:'V'+String(i+1).padStart(3,'0'),a:A[i%25]+' '+A[(i*7+4+Math.floor(i/25))%25],n:N[(i+Math.floor(i/20)*3)%20],po,told:po,conf:i==0||sin?'':i%17==5?'no':i%11==6?'':'si',
+ return{id:i,c:'V'+String(i+1).padStart(3,'0'),a:A[i%25]+' '+A[(i*7+4+Math.floor(i/25))%25],n:N[(i+Math.floor(i/20)*3)%20],po,told:po,conf:PF.includes(i)||sin?'':i%17==5?'no':i%11==6?'':'si',
  t:['boc','ref','cam','lan'].filter(e=>e=='boc'?i%9!=8:e=='ref'?i%7!=6:e=='cam'?i%5==0:i%4==0),g,s:{...g}}});
- return{tv:'puesto',tc:'ent',sw:'v',on:true,pend:0,q:'',f:'todos',open:'',ps,
+ return{yo:null,tv:'puesto',tc:'ent',sw:'v',on:true,pend:0,q:'',f:'todos',open:'',ps,
  m:[{n:'Bolsas para los peluches',d:'Almacén de la puerta 12, antes de las 18:00',r:'',ok:0},{n:'Cartulinas del tifo',d:'Grada baja, antes de las 16:30',r:'Andrés Cano',ok:1},{n:'Bocadillos y refrescos',d:'Túnel, mesa 1, antes de las 17:15',r:'Pablo Ríos',ok:0},{n:'Camisetas y lanyards',d:'Túnel, mesa 1, antes de las 17:15',r:'Pablo Ríos',ok:0},{n:'Acreditaciones ordenadas por puesto',d:'Mesa de la puerta 2, antes de las 17:15',r:'Rocío Mena',ok:0}]}};
-const K='voluntarios-demo-2';let S,und=null,tt;
+const K='voluntarios-demo-3';let S,und=null,tt;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const tabs=(el,k,a)=>$(el).innerHTML=a.map(([v,t])=>`<button id="${el}-${v}" data-${k}="${v}" aria-pressed="${S[k]==v}">${t}</button>`).join('');
 const toast=(t,u)=>{und=u||null;$('to').hidden=false;$('to').innerHTML=`<span>${t}</span>${u?'<button id="und">Deshacer</button>':''}`;clearTimeout(tt);tt=setTimeout(()=>$('to').hidden=true,5000)};
 const sinc=()=>S.ps.forEach(p=>p.s={...p.g});
 const opts=p=>`<select id="mv${p.id}" data-mv="${p.id}" aria-label="Puesto de ${p.n} ${p.a}"><option value="">Sin puesto</option>${Object.keys(P).map(k=>`<option value="${k}"${p.po==k?' selected':''}>${P[k].n}</option>`).join('')}</select>`;
 const qr=c=>{try{const q=qrcode(0,'M');q.addData('DEMO-'+c);q.make();return q.createSvgTag({scalable:true,margin:0})}catch(e){return''}};
-function vol(){const p=S.ps[0],k=P[p.told];tabs('tv','tv',[['puesto','Mi puesto'],['guia','Mi guía'],['pase','Mi pase']]);
+function vol(){const p=S.ps[S.yo],k=P[p.told];tabs('tv','tv',[['puesto','Mi puesto'],['guia','Mi guía'],['pase','Mi pase']]);
  if(S.tv=='pase')return`<div class="caja qr">${qr(p.c)}<p class="lg">${p.c}</p><p>${p.s.lle?'Llegada registrada':'Enséñalo al llegar. Si no se lee, di tu apellido.'}</p></div><div class="icos">${Object.keys(E).map(e=>{const t=p.t.includes(e),y=p.s[e];return`<div class="ico ${y?'ya':t?'':'nt'}">${E[e][1]}${E[e][0]}<small>${y?'Recogido':t?'Por recoger':'No te corresponde'}</small></div>`}).join('')}</div>`;
- if(!k)return'<div class="no">Estás convocada, pero todavía no tienes puesto. Te avisaremos en cuanto lo asignen.</div>';
+ if(!k)return'<div class="no">Cuentan contigo, pero todavía no tienes puesto. Te avisaremos en cuanto lo asignen.</div>';
  if(S.tv=='guia')return`<div class="caja"><h3>Qué vas a hacer</h3><ol class="pasos">${k.s.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="caja"><h3>Cómo venir</h3><ul class="gap"><li>Pantalón oscuro y calzado cómodo y cerrado.</li><li>Camiseta de voluntario. Si no tienes, te la damos en el túnel.</li><li>DNI y este pase abierto o en captura, por si no hay cobertura.</li></ul></div><div class="caja"><h3>Si tienes una duda</h3><p>Pregunta a ${k.co}, que coordina tu puesto.</p></div>`;
  return`<div class="pt"><p class="oro">Mañana te toca</p><h3>${k.n}</h3><div class="dl"><b>Llegada</b><span>${k.h}</span><b>Dónde</b><span>${k.pt}</span><b>Coordina</b><span>${k.co}</span></div></div>
  ${p.conf=='si'?'<div class="ok"><p>Has confirmado que vienes. Te esperamos.</p><button class="lk" id="cf0" data-cf="">Cambiar respuesta</button></div>':p.conf=='no'?'<div class="no"><p>Hemos avisado a tu coordinador de que no puedes venir.</p><button class="lk" id="cf0" data-cf="">Cambiar respuesta</button></div>':'<div class="dos"><button class="btn f" id="cfs" data-cf="si">Voy</button><button class="btn" id="cfn" data-cf="no">No puedo ir</button></div>'}
@@ -2158,7 +2174,7 @@ function pue(){const av=S.ps.filter(p=>p.po!=p.told).length,sp=S.ps.filter(p=>!p
 function mat(){const R=[...new Set(Object.values(P).map(p=>p.co))];return S.m.map((m,i)=>`<div class="ma ${m.r?'':'al'}"><h3>${m.n}</h3><p>${m.d}${m.r?'':'<br><span class="baja">Nadie se encarga todavía</span>'}</p><div class="dos"><select id="r${i}" data-r="${i}" aria-label="Responsable de ${m.n}"><option value="">Sin asignar</option>${R.map(r=>`<option${m.r==r?' selected':''}>${r}</option>`).join('')}</select><button class="lle" id="ok${i}" data-ok="${i}" aria-pressed="${!!m.ok}">${m.ok?'En su sitio':'Marcar listo'}</button></div></div>`).join('')}
 function pinta(arriba){const f=document.activeElement?.id,y=$('cc').scrollTop;
  document.querySelectorAll('[data-sw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sw==S.sw));$('mv-v').hidden=S.sw!='v';$('mv-c').hidden=S.sw!='c';
- $('cv').innerHTML=vol();tabs('tc','tc',[['ent','Entregas'],['pue','Puestos'],['mat','Material']]);
+ const den=S.yo!=null;$('log').hidden=den;for(const i of['cab-v','tv','cv'])$(i).hidden=!den;if(den){$('quien').textContent=S.ps[S.yo].n+' '+S.ps[S.yo].a.split(' ')[0]+'. Mañana a las 21:00, en casa';$('cv').innerHTML=vol()}tabs('tc','tc',[['ent','Entregas'],['pue','Puestos'],['mat','Material']]);
  $('res').textContent=S.ps.filter(p=>p.g.lle).length+' de '+S.ps.length+' han llegado';
  $('red').textContent=S.on?'Con cobertura':'Sin cobertura';$('red').className='red'+(S.on?'':' off');$('offb').hidden=S.on;
  $('offb').textContent=S.pend?`${S.pend} ${S.pend==1?'cambio guardado':'cambios guardados'} en este móvil. ${S.pend==1?'Se enviará':'Se enviarán'} al recuperar la señal.`:'Puedes seguir marcando. Todo se guarda en este móvil.';
@@ -2167,10 +2183,13 @@ function pinta(arriba){const f=document.activeElement?.id,y=$('cc').scrollTop;
  $('cc').innerHTML=S.tc=='ent'?ent():S.tc=='pue'?pue():mat();$('cc').scrollTop=arriba?0:y;
  if(f&&document.activeElement?.id!=f)$(f)?.focus({preventScroll:true});
  try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const entra=i=>{S.yo=i;S.tv='puesto';$('cv').scrollTop=0;$('er').hidden=true;$('cod').removeAttribute('aria-invalid');document.activeElement?.blur()};
+$('perf').innerHTML=PF.map(i=>{let j=i,k;for(k in P){if(j<P[k].need)break;j-=P[k].need}return`<button type="button" id="pf${i}" data-en="${i}">${P[k].n}</button>`}).join('');
+$('fo').addEventListener('submit',e=>{e.preventDefault();const m=/^v?0*(\d{1,3})$/i.exec($('cod').value.trim()),n=m?+m[1]:0;if(n>0&&n<=S.ps.length){entra(n-1);pinta()}else{$('er').hidden=false;$('cod').setAttribute('aria-invalid','true');$('cod').focus()}});
 const marca=(i,e)=>{const p=S.ps[i];p.g[e]=p.g[e]?0:1;if(S.on)sinc();else S.pend++};
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!S)return;const d=b.dataset;let up=0;
- if(d.sw)S.sw=d.sw;else if(d.tv){S.tv=d.tv;$('cv').scrollTop=0}else if(d.tc){S.tc=d.tc;up=1}else if(d.f){S.f=d.f;up=1}
- else if(d.cf!==undefined)S.ps[0].conf=d.cf;
+ if(d.en)entra(+d.en);else if(b.id=='salir'){S.yo=null;$('cod').value=''}else if(d.sw)S.sw=d.sw;else if(d.tv){S.tv=d.tv;$('cv').scrollTop=0}else if(d.tc){S.tc=d.tc;up=1}else if(d.f){S.f=d.f;up=1}
+ else if(d.cf!==undefined)S.ps[S.yo].conf=d.cf;
  else if(d.op)S.open=S.open==d.op?'':d.op;
  else if(d.ok)S.m[d.ok].ok=S.m[d.ok].ok?0:1;
  else if(d.g){const[i,e]=d.g.split('-'),p=S.ps[i];marca(i,e);toast(`${p.n} ${p.a.split(' ')[0]}: ${e=='lle'?'llegada':E[e][0].toLowerCase()} ${p.g[e]?(e=='lle'?'registrada':'marcado'):(e=='lle'?'quitada':'desmarcado')}`,()=>marca(i,e))}
