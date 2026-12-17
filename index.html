@@ -72,7 +72,7 @@ select{min-height:48px;width:100%;border:2px solid #6c7a70;background:#fff;paddi
 .to .fl{position:absolute;width:16px;height:16px;background:#16244a;transform:rotate(45deg);bottom:-8px}
 .re b{flex:none}.re .h .ci.k{background:var(--v);color:#fff}.tr li>div{flex:1}.ci{position:relative}.ln{display:flex;justify-content:space-between;gap:8px}.es{flex:none;background:var(--oro);color:#1d241f;font-weight:600;padding:0 8px}.h .es{background:var(--v);color:#fff}.mk{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;background:var(--oro);color:#1d241f}.h .mk{background:var(--v);color:#fff}.ci .mk svg{width:16px;height:16px;stroke-width:3}
 .btn[aria-pressed=true]{background:var(--v);color:#fff}.ven h3{color:var(--v2);margin-bottom:8px}
-dialog{border:0;padding:24px;width:min(400px,calc(100vw - 32px));color:var(--tx);background:#fff}dialog::backdrop{background:#00270fb3}.cx{position:absolute;top:12px;right:12px;width:48px;height:48px;border:0;background:none;padding:4px}.cx span{width:40px;height:40px;border-radius:50%;background:#e4e9e6;color:var(--tx);display:grid;place-items:center}.cx:hover span{background:var(--bd)}dialog h3{padding-right:40px;color:var(--v2);font-size:32px;line-height:32px;text-wrap:balance}dialog p{margin:16px 0 24px}dialog .bt{display:grid;gap:8px}
+dialog{border:0;padding:24px;width:min(400px,calc(100vw - 32px));color:var(--tx);background:#fff}dialog::backdrop{background:#00270fb3}.cx{position:absolute;top:12px;right:12px;width:48px;height:48px;border:0;background:none;padding:4px}.cx span{width:40px;height:40px;border-radius:50%;background:#e4e9e6;color:var(--tx);display:grid;place-items:center}.cx:hover span{background:var(--bd)}dialog h3{padding-right:40px;color:var(--v2);font-size:32px;line-height:32px;text-wrap:balance}dialog p{margin:16px 0 0}dialog .bt{margin-top:24px}dialog .bt{display:grid;gap:8px}
 .btn:disabled{border-color:var(--bd);color:var(--tx2);cursor:default}.ven p{margin-top:8px;color:var(--tx2)}
 .qa{border:0;background:none;width:48px;height:48px;margin-right:-16px;display:grid;place-items:center;color:var(--tx2);flex:none}.mn .num{position:absolute;top:4px;left:calc(50% + 12px);min-width:24px;height:24px;border-radius:24px;background:var(--oro);color:#1d241f;font:600 16px/24px "Fira Sans Condensed",sans-serif;text-align:center}
 </style></head><body>
@@ -84,7 +84,7 @@ dialog{border:0;padding:24px;width:min(400px,calc(100vw - 32px));color:var(--tx)
 <div class="bus" id="bus" hidden><label for="q"><span id="lupa" aria-hidden="true" style="display:flex"></span><input id="q" type="search" autocomplete="off" placeholder="Buscar por apellido o código" aria-label="Buscar por apellido o código"></label></div>
 <div class="wr" id="wr" hidden><div class="cu" id="cu"></div></div><nav class="mn" id="tabs" aria-label="Secciones" hidden></nav>
 <div class="to" id="to" role="status" hidden></div>
-<dialog id="dlg" aria-labelledby="dt"><button class="cx" id="dx" aria-label="Cerrar y dejar la respuesta como está"><span></span></button><h3 id="dt">¿Seguro que quieres cambiar tu respuesta?</h3><p id="dp"></p><div class="bt"><button class="btn f" id="dsi"></button><button class="btn" id="dno">Dejarla como está</button></div></dialog></section></main>
+<dialog id="dlg" aria-labelledby="dt"><button class="cx" id="dx" aria-label="Cerrar y dejar la respuesta como está"><span></span></button><h3 id="dt"></h3><p id="dp"></p><p>Después no podrás volver a cambiarlo.</p><div class="bt"><button class="btn f" id="dsi"></button><button class="btn" id="dno"></button></div></dialog></section></main>
 <script>/* qrcode-generator 1.4.4, Kazuhiko Arase, MIT */
 
 var qrcode = function() {
@@ -2176,8 +2176,9 @@ const CF={tr:'cortina',av:'globo'},quieto=matchMedia('(prefers-reduced-motion: r
 const TB={c:['pue','ent','mat'],v:['puesto','guia','pase']},pos=()=>{const c=AC[U.ac]?.r=='c';return Math.max(0,TB[c?'c':'v'].indexOf(c?U.tc:U.tv))};
 // El aviso al coordinador sale cuando se cierra el globo: si se pulsa Deshacer antes, no le llega nada
 let und=null,env=null,tt;const cierra=()=>{clearTimeout(tt);$('to').hidden=true;const f=env;env=null;f?.()};
-function responde(v){cierra();lee();const p=D.ps[AC[U.ac].i],co=P[p.po].co;if(p.conf==v||p.cam)return;if(!p.conf)return marca(v);
- $('dp').textContent=(v=='no'?`Dijiste que venías. Avisaremos a ${co} para que busque a otra persona.`:`Dijiste que no podías venir. Avisaremos a ${co} de que al final vienes.`)+' Solo puedes cambiarla una vez.';$('dsi').textContent=v=='no'?'Sí, no puedo ir':'Sí, voy';$('dsi').dataset.si=v;$('dlg').showModal()}
+function responde(v){cierra();lee();const p=D.ps[AC[U.ac].i];if(p.conf==v||p.cam)return;if(!p.conf)return marca(v);
+ const [t,x,a,b]=v=='no'?['Tu coordinador buscará a otra persona','Si nos confirmas que no puedes venir, avisaremos a la persona encargada de tu puesto.','Confirmar que no voy','Mantener mi puesto']:['Tu coordinador volverá a contar contigo','Si nos confirmas que puedes venir, avisaremos a la persona encargada de tu puesto.','Confirmar que voy','Sigo sin poder ir'];
+ $('dt').textContent=t;$('dp').textContent=x;$('dsi').textContent=a;$('dno').textContent=b;$('dsi').dataset.si=v;$('dlg').showModal()}
 function marca(v){lee();const id=AC[U.ac].i,p=D.ps[id],an=p.conf,ca=p.cam;p.conf=v;if(an)p.cam=1;guarda();pinta();
  avisa((v=='si'?'<b>¡Contamos contigo!</b>':'<b>Vale, no puedes venir.</b>')+'<br>Hemos avisado a tu coordinador.','ok',()=>{const q=D.ps[id];q.conf=an;q.cam=ca},'#cf'+v);
  env=()=>{lee();const d=new Date();D.av=[{id,v,po:D.ps[id].po,h:d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')},...D.av.filter(x=>x.id!=id)];guarda();pinta()}}
