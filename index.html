@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Voluntarios en día de partido</title>
-<meta name="description" content="Prototipo para organizar a los voluntarios en un día de partido. Propuesta de diseño no oficial, con datos inventados.">
+<meta name="description" content="Prototipo para los voluntarios en un día de partido. Propuesta de diseño no oficial, con datos inventados.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Voluntarios en día de partido">
 <meta property="og:description" content="Propuesta de diseño no oficial, con datos inventados.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#008835">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;600&family=League+Gothic&display=swap">
 <style>
 :root{color-scheme:light;--v:#008835;--v2:#006728;--v3:#004d1e;--claro:#d3e7da;--gris:#f2f4f8;--oro:#ebc85a;--tx:#2f3a33;--tx2:#586059;--bd:#cfd6d1}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--v2);color:var(--tx);font:17px/1.45 "Fira Sans Condensed","Arial Narrow",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--claro);color:var(--tx);font:17px/1.45 "Fira Sans Condensed","Arial Narrow",sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
 h1,h2,h3,.lg{font-family:"League Gothic",Impact,sans-serif;font-weight:400;line-height:1;text-transform:uppercase}
 button,select,input{font:inherit;color:inherit;border-radius:0}
@@ -23,27 +24,30 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.aviso{background:var(--oro);color:#3b2f05;text-align:center;padding:8px 16px;font-size:15px;font-weight:500}
 .cab{background:var(--v);color:#fff;padding:20px 16px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center}
 .cab h1{font-size:52px;text-align:center}.sw{display:flex;border:2px solid #fff}
 .sw button{border:0;background:none;color:#fff;min-height:44px;padding:8px 20px;font-size:17px}.sw [aria-pressed=true]{background:#fff;color:var(--v2);font-weight:600}
-main{position:relative;padding:28px 16px 40px;display:flex;justify-content:center;gap:36px;align-items:flex-start;isolation:isolate}
-.fr{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.mv{width:100%;max-width:430px;background:var(--gris);height:800px;display:flex;flex-direction:column;position:relative;box-shadow:0 14px 30px #00270f66}
+main{position:relative;padding:28px 16px 40px;display:flex;justify-content:center;gap:36px;align-items:flex-start}
+.mv{width:100%;max-width:430px;background:var(--gris);height:800px;display:flex;flex-direction:column;position:relative;box-shadow:0 14px 34px #00270f33}
 .mv>header{background:var(--v);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .mv>header h2{font-size:34px}.mv>header p{font-size:15px}
 .tabs{display:flex;background:var(--v2)}.tabs button{flex:1;border:0;background:none;color:#fff;min-height:50px;font:24px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;padding:6px}
 .tabs [aria-pressed=true]{background:#fff;color:var(--v2)}
 .cu{flex:1;overflow-y:auto;padding:16px}
 @media(min-width:860px){.sw{display:none}.mv[hidden]{display:flex!important}}
+/* Solo voluntariado. Para recuperar coordinación: <body class="coord"> */
+body:not(.coord){height:100vh;height:100dvh;overflow:hidden}
+body:not(.coord) :is(.cab,.pie,#mv-c){display:none!important}
+body:not(.coord) main{height:100%;padding:24px 16px;align-items:center}
+body:not(.coord) .mv{height:100%;max-height:780px}
+.cu{overscroll-behavior:contain}
+@media(max-width:560px){body:not(.coord) main{padding:0}body:not(.coord) .mv{max-width:none;max-height:none;box-shadow:none}}
 </style>
-<p class="aviso">Propuesta de diseño, no oficial. Personas, horarios e instrucciones inventados.</p>
 <div class="cab"><h1>Voluntarios en día de partido</h1>
 <div class="sw"><button id="sw-v" data-sw="v">Voluntaria</button><button id="sw-c" data-sw="c">Coordinador</button></div></div>
 <main>
-<svg class="fr" aria-hidden="true"><defs><pattern id="fra" width="420" height="260" patternUnits="userSpaceOnUse"><path fill="#009655" d="M0 60 190 10 150 44 300 22 210 70 60 92 96 70ZM240 150 420 104 380 140 420 134V168L270 196 300 172ZM20 200 170 168 140 194 220 186 120 232 0 246 44 220Z"/></pattern></defs><rect width="100%" height="100%" fill="url(#fra)"/></svg>
 <style>
-.pt{background:var(--v2);color:#fff;padding:20px 18px}.pt .oro{color:var(--oro);font-size:17px;font-weight:500}
+.pt{background:var(--v2);color:#fff;padding:16px 18px}.pt .oro{color:var(--oro);font-size:17px;font-weight:500}
 .pt h3{font-size:62px;margin:6px 0 14px}.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.dl b{font-weight:400;color:#bfe0cb}
 .gap>*+*{margin-top:14px}.caja{background:#fff;padding:16px}.caja h3{font-size:31px;color:var(--v2);margin-bottom:10px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -52,8 +56,8 @@ main{position:relative;padding:28px 16px 40px;display:flex;justify-content:cente
 .pasos li{counter-increment:p;padding:10px 0 10px 44px;position:relative;border-top:1px solid var(--bd)}.pasos li:first-child{border:0}
 .pasos li::before{content:counter(p);position:absolute;left:0;top:6px;font:34px/1 "League Gothic",Impact,sans-serif;color:var(--v)}.pasos{counter-reset:p}
 .qr{text-align:center}.qr svg{width:210px;height:210px;display:block;margin:0 auto 8px}.qr .lg{font-size:38px;color:var(--v2)}
-.icos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.ico{background:#fff;text-align:center;padding:14px 8px}.ico svg{font-size:54px;color:var(--v3);display:block;margin:0 auto 6px}
-.ico small{display:block;font-size:15px;color:var(--tx2)}.ico.ya{background:var(--claro)}.ico.nt{opacity:.62}
+.icos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ico{background:#fff;text-align:center;padding:12px 4px;font-size:16px;line-height:1.2}.ico svg{font-size:40px;color:var(--v3);display:block;margin:0 auto 6px}
+.ico small{display:block;font-size:14px;color:var(--tx2)}.ico.ya{background:var(--claro)}.ico.nt{opacity:.62}
 </style>
 <section class="mv" id="mv-v" aria-label="Pantalla de la voluntaria"><header><div><h2>Hola, Lucía</h2><p>Partido en casa, mañana a las 21:00</p></div></header>
 <nav class="tabs" id="tv"></nav><div class="cu gap" id="cv"></div></section>
@@ -2131,7 +2135,7 @@ const nuevo=()=>{const pool=[];for(const k in P)for(let j=0;j<P[k].need;j++)pool
  t:['boc','ref','cam','lan'].filter(e=>e=='boc'?i%9!=8:e=='ref'?i%7!=6:e=='cam'?i%5==0:i%4==0),g,s:{...g}}});
  return{tv:'puesto',tc:'ent',sw:'v',on:true,pend:0,q:'',f:'todos',open:'',ps,
  m:[{n:'Bolsas para los peluches',d:'Almacén de la puerta 12, antes de las 18:00',r:'',ok:0},{n:'Cartulinas del tifo',d:'Grada baja, antes de las 16:30',r:'Andrés Cano',ok:1},{n:'Bocadillos y refrescos',d:'Túnel, mesa 1, antes de las 17:15',r:'Pablo Ríos',ok:0},{n:'Camisetas y lanyards',d:'Túnel, mesa 1, antes de las 17:15',r:'Pablo Ríos',ok:0},{n:'Acreditaciones ordenadas por puesto',d:'Mesa de la puerta 2, antes de las 17:15',r:'Rocío Mena',ok:0}]}};
-const K='voluntarios-demo-1';let S,und=null,tt;
+const K='voluntarios-demo-2';let S,und=null,tt;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const tabs=(el,k,a)=>$(el).innerHTML=a.map(([v,t])=>`<button id="${el}-${v}" data-${k}="${v}" aria-pressed="${S[k]==v}">${t}</button>`).join('');
 const toast=(t,u)=>{und=u||null;$('to').hidden=false;$('to').innerHTML=`<span>${t}</span>${u?'<button id="und">Deshacer</button>':''}`;clearTimeout(tt);tt=setTimeout(()=>$('to').hidden=true,5000)};
@@ -2177,7 +2181,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  pinta(up)});
 document.addEventListener('change',ev=>{const d=ev.target.dataset;if(d.mv){S.ps[d.mv].po=ev.target.value;pinta()}else if(d.r){S.m[d.r].r=ev.target.value;pinta()}});
 $('q').addEventListener('input',e=>{S.q=e.target.value;pinta(1)});
-const ini=d=>{let g;try{g=JSON.parse(localStorage.getItem(K))}catch(e){}S=d?.ps?d:g?.ps?g:nuevo();pinta()};
+const ini=d=>{let g;try{g=JSON.parse(localStorage.getItem(K))}catch(e){}S=d?.ps?d:g?.ps?g:nuevo();if(!document.body.classList.contains('coord'))S.sw='v';pinta()};
 const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(ini):ini(h?.data);
 }
 </script></body></html>
