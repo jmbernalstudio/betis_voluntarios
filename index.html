@@ -33,7 +33,7 @@ main{height:100%;padding:24px 16px;display:grid;place-items:center;grid-template
 .log form p{margin:8px 0 16px;color:var(--tx2)}.log form p.mal{color:var(--mal)}.log form .nof{margin:16px 0 0;text-align:center}
 /* cabecera y menú */
 .mv>header{background:var(--v);color:#fff;padding:8px 16px 16px}.mv>header .f1{display:flex;justify-content:space-between;align-items:center}
-.sal{position:relative;border:0;background:#fff;color:var(--v2);min-height:40px;margin:4px 0;padding:0 16px;font:24px/24px var(--lg);text-transform:uppercase}.sal::after{content:"";position:absolute;inset:-4px}
+.sal{position:relative;display:flex;align-items:center;gap:8px;border:0;background:#fff;color:var(--v2);min-height:40px;margin:4px 0;padding:0 16px 0 12px;font:24px/24px var(--lg);text-transform:uppercase}.sal::after{content:"";position:absolute;inset:-4px}
 .yo{display:flex;align-items:center;gap:16px;margin-top:8px}.av{width:48px;height:48px;display:block;flex:none}.yo b{display:block;font:32px/32px var(--lg)}.yo div span{display:block}
 .mn{position:relative;display:flex;background:#00782f;padding-bottom:env(safe-area-inset-bottom,0)}.mn button{flex:1;border:0;background:none;color:#fff;min-height:72px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:24px/24px var(--lg);text-transform:uppercase}
 .mn button:focus-visible{outline-offset:-4px;box-shadow:none}.mn button{position:relative}.mn .ind{position:absolute;inset:0 auto 0 0;width:33.3334%;background:#fff}.mn [aria-current]{color:#00782f}.mn button .r{fill:none}.mn [aria-current] .r{fill:#00782f}
@@ -2242,7 +2242,7 @@ document.addEventListener('change',ev=>{const r=ev.target.dataset.r;if(r){lee();
 $('cu').addEventListener('wheel',()=>CF.av=='globo'&&cierra(),{passive:true});$('cu').addEventListener('touchmove',()=>CF.av=='globo'&&cierra(),{passive:true});
 $('q').addEventListener('input',e=>{U.q=e.target.value;pinta(1)});
 addEventListener('storage',e=>{if(e.key==K){lee();pinta()}});
-error();$('salir').textContent='Salir';$('lupa').innerHTML=i('lupa');$('dx').firstChild.innerHTML=$('pzx').firstChild.innerHTML=i('x');
+error();$('salir').innerHTML=i('salir')+'Salir';$('lupa').innerHTML=i('lupa');$('dx').firstChild.innerHTML=$('pzx').firstChild.innerHTML=i('x');
 // Pase ampliado: la pantalla no se apaga mientras está abierto y se cierra pulsando fuera del código
 let luz;$('pz').addEventListener('click',e=>{if(!e.target.closest('.qg,button'))$('pz').close()});$('pz').addEventListener('close',()=>{luz?.release();luz=null});
 // Pulsar fuera de la ventana la cierra sin cambiar nada
